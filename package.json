@@ -1,0 +1,71 @@
+{
+  "name": "l22-kata-render-ssr-ssg",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The KataJam public gallery built five times (CSR, SSR with streaming, SSG, ISR, islands) on the same data, design and tests, measured.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.22.3",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "data": "node scripts/dump-gallery.ts",
+    "build": "node scripts/build-all.ts",
+    "ci": "node scripts/task.ts ci",
+    "e2e": "node scripts/task.ts e2e",
+    "eval": "node scripts/task.ts eval",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "tokens": "node packages/tokens/build.ts",
+    "devlog:report": "node scripts/devlog-report.ts",
+    "setup:hooks": "git config core.hooksPath .githooks"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.10.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "5.1.1",
+    "ajv": "8.20.0",
+    "autocannon": "9.0.0",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-security": "4.2.1",
+    "fast-check": "4.10.3",
+    "globals": "17.14.0",
+    "happy-dom": "21.0.4",
+    "html-validate": "11.21.1",
+    "knip": "6.47.0",
+    "lighthouse": "13.6.0",
+    "openapi-fetch": "0.17.0",
+    "openapi-typescript": "7.13.0",
+    "prettier": "3.10.1",
+    "temporal-polyfill": "1.0.8",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0",
+    "vitest": "5.1.1",
+    "web-vitals": "6.2.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "@swc/core"
+    ]
+  }
+}
