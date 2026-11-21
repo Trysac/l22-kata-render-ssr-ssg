@@ -1,0 +1,33 @@
+---
+/**
+ * Search over a static index built with the site (search-index.json). SSG: a small script renders
+ * the results into the server-rendered form; islands: the React SearchApp island.
+ */
+import Base from '../../layouts/Base.astro';
+import { SearchPage } from '../../lib/pages';
+import { gallery, variant } from '../../lib/data';
+import { meta } from '@gallery/routes';
+import { SearchApp, SearchView } from '@gallery/ui';
+
+const g = gallery();
+const base = import.meta.env.BASE_URL;
+const indexUrl = `${base.replace(/\/$/, '')}/search-index.json`;
+---
+
+<Base meta={meta.search()}>
+  <SearchPage variant={variant} base={base} asOf={g.asOf} jams={g.jams}>
+    {
+      variant === 'islands' ? (
+        <SearchApp client:load jams={g.jams} indexUrl={indexUrl} variant={variant} base={base} />
+      ) : (
+        <SearchView query={{}} jams={g.jams} results={[]} status="" />
+      )
+    }
+  </SearchPage>
+  {variant === 'ssg' ? <div id="g-search-config" data-index={indexUrl} data-base={base} hidden /> : null}
+</Base>
+
+<script>
+  import { renderStaticSearch } from '../../scripts/search';
+  renderStaticSearch();
+</script>

@@ -74,7 +74,7 @@ type ColorToken = keyof typeof light;
 `;
 
 const outputs: [string, string][] = [
-  [join(root, 'packages', 'ds', 'src', 'tokens.css'), css],
+  [join(root, 'packages', 'ui', 'src', 'tokens.css'), css],
   [join(root, 'packages', 'tokens', 'src', 'tokens.ts'), ts],
 ];
 const check = process.argv.includes('--check');

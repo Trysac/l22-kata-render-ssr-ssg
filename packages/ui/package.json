@@ -1,0 +1,9 @@
+{
+  "name": "@gallery/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.tsx", "./gallery.css": "./src/gallery.css" },
+  "dependencies": { "@gallery/data": "workspace:*", "@gallery/routes": "workspace:*" },
+  "peerDependencies": { "react": "^19.0.0" }
+}

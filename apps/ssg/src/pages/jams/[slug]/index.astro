@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { JamPage } from '../../../lib/pages';
+import { gallery, variant } from '../../../lib/data';
+import { meta } from '@gallery/routes';
+
+export function getStaticPaths() {
+  const g = gallery();
+  return g.jams.map((jam) => ({
+    params: { slug: jam.slug },
+    props: { jam, entries: g.entries.filter((e) => e.jamSlug === jam.slug) },
+  }));
+}
+const { jam, entries } = Astro.props;
+---
+
+<Base meta={meta.jam(jam, entries.length)}>
+  <JamPage variant={variant} base={import.meta.env.BASE_URL} asOf={gallery().asOf} jam={jam} entries={entries} />
+</Base>

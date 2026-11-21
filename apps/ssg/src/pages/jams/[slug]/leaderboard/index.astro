@@ -1,0 +1,19 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { BoardPage } from '../../../../lib/pages';
+import { gallery, variant } from '../../../../lib/data';
+import { meta } from '@gallery/routes';
+
+export function getStaticPaths() {
+  const g = gallery();
+  return g.boards.map((board) => ({
+    params: { slug: board.jamSlug },
+    props: { board, jam: g.jams.find((j) => j.slug === board.jamSlug)! },
+  }));
+}
+const { jam, board } = Astro.props;
+---
+
+<Base meta={meta.board(jam)}>
+  <BoardPage variant={variant} base={import.meta.env.BASE_URL} asOf={gallery().asOf} jam={jam} board={board} />
+</Base>

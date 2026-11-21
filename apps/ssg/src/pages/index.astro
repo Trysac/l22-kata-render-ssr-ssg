@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { HomePage } from '../lib/pages';
+import { counts, gallery, variant } from '../lib/data';
+import { featured } from '@gallery/data';
+import { meta } from '@gallery/routes';
+
+const g = gallery();
+const jams = featured(g.jams);
+---
+
+<Base meta={meta.home(jams)}>
+  <HomePage variant={variant} base={import.meta.env.BASE_URL} asOf={g.asOf} jams={jams} counts={counts()} />
+</Base>

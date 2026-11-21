@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { NotFoundPage } from '../lib/pages';
+import { gallery, variant } from '../lib/data';
+import { meta } from '@gallery/routes';
+---
+
+<Base meta={meta.notFound()}>
+  <NotFoundPage variant={variant} base={import.meta.env.BASE_URL} asOf={gallery().asOf} />
+</Base>
