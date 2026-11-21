@@ -27,6 +27,8 @@ export interface Jam {
   createdAt: string;
   /** CS1: an AI usage criterion, rated only on entries that declare AI use. */
   aiUsageCriterion?: { enabled: boolean; weight: number } | null;
+  /** CS4: deadline extensions applied, oldest first. */
+  extensions?: { extendBy: Record<string, number>; reason: string; at: string }[];
 }
 
 export interface Entry {
@@ -212,6 +214,7 @@ const toJam = (j: Jam): Jam => ({
   schedule: j.schedule,
   createdAt: j.createdAt,
   aiUsageCriterion: j.aiUsageCriterion ?? null,
+  extensions: (j.extensions ?? []).map((x) => ({ extendBy: { ...x.extendBy }, reason: x.reason, at: x.at })),
 });
 
 const toEntry = (s: ApiSubmission, n: number): Entry => ({

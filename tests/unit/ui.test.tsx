@@ -147,6 +147,17 @@ describe('ui components (server rendering)', () => {
     );
   });
 
+  it('CS4: shows the submission deadline and the extensions applied', () => {
+    const extended = {
+      ...jam,
+      extensions: [{ extendBy: { hours: 2 }, reason: 'Server outage', at: '2027-03-11T10:00:00Z' }],
+    };
+    const out = html(<JamView jam={extended} entries={[]} />);
+    expect(out).toContain('Submission deadline');
+    expect(out).toContain('+2 hours: Server outage');
+    expect(html(<JamView jam={jam} entries={[]} />)).not.toContain('Extensions');
+  });
+
   it('hides provisional scores and marks unranked final rows', () => {
     const provisional = g.boards.find((b) => b.status === 'provisional')!;
     expect(html(<BoardView jam={jam} board={provisional} />)).toContain('Hidden');
