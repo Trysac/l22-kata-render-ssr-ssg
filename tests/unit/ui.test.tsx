@@ -130,6 +130,23 @@ describe('ui components (server rendering)', () => {
     expect(phaseLabel('results')).toBe('Results');
     expect(formatDate('2027-03-20T12:00:00Z')).toBe('20 Mar 2027');
   });
+  it('CS1: shows the AI usage criterion and whether an entry is rated on it', () => {
+    const aiJam = { ...jam, aiUsageCriterion: { enabled: true, weight: 3 } };
+    expect(html(<JamView jam={aiJam} entries={[]} />)).toContain(
+      'AI usage is rated only on entries that used AI',
+    );
+    const used = { ...entry, aiDeclaration: { used: true, tools: ['x'] } };
+    expect(html(<EntryView jam={aiJam} entry={used} canonical="https://x.test/" />)).toContain(
+      'Rated (×3)',
+    );
+    expect(html(<EntryView jam={aiJam} entry={entry} canonical="https://x.test/" />)).toContain(
+      'Not rated: no AI declared',
+    );
+    expect(html(<EntryView jam={jam} entry={entry} canonical="https://x.test/" />)).not.toContain(
+      'AI usage criterion',
+    );
+  });
+
   it('hides provisional scores and marks unranked final rows', () => {
     const provisional = g.boards.find((b) => b.status === 'provisional')!;
     expect(html(<BoardView jam={jam} board={provisional} />)).toContain('Hidden');

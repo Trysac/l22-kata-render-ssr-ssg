@@ -25,6 +25,8 @@ export interface Jam {
   criteria: { key: string; name: string; weight: number }[];
   schedule: { startsAt: string; submissionDeadline: string; judgingEndsAt: string };
   createdAt: string;
+  /** CS1: an AI usage criterion, rated only on entries that declare AI use. */
+  aiUsageCriterion?: { enabled: boolean; weight: number } | null;
 }
 
 export interface Entry {
@@ -209,6 +211,7 @@ const toJam = (j: Jam): Jam => ({
   criteria: j.criteria,
   schedule: j.schedule,
   createdAt: j.createdAt,
+  aiUsageCriterion: j.aiUsageCriterion ?? null,
 });
 
 const toEntry = (s: ApiSubmission, n: number): Entry => ({
