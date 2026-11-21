@@ -18,7 +18,7 @@ import { Shell } from './lib';
 export const links = () => [{ rel: 'stylesheet', href: galleryCss }];
 
 export function loader({ context }: LoaderFunctionArgs) {
-  return { nonce: context.get(nonceContext) };
+  return { nonce: context.get(nonceContext), renderedAt: new Date().toISOString() };
 }
 
 export function Layout({ children }: { children: ReactNode }) {

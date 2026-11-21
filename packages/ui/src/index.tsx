@@ -79,6 +79,10 @@ export const phaseLabel = (p: Jam['phase']) => PHASE[p];
 export const coverSrc = (svg: string) =>
   `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 
+export function formatDateTime(iso: string): string {
+  return `${new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(iso))} UTC`;
+}
+
 export function formatDate(iso: string): string {
   return new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(
     new Date(iso),
@@ -87,7 +91,17 @@ export function formatDate(iso: string): string {
 
 // ------------------------------------------------------------------ layout
 
-export function Layout({ generatedAt, children }: { generatedAt: string; children: ReactNode }) {
+export function Layout({
+  generatedAt,
+  renderedAt,
+  children,
+}: {
+  /** What the data describes (the seed's clock). */
+  generatedAt: string;
+  /** When this HTML was produced: build, request, regeneration or browser render. */
+  renderedAt?: string;
+  children: ReactNode;
+}) {
   const { variant, paths: p, Link } = useGallery();
   return (
     <div className="g-page">
@@ -121,8 +135,9 @@ export function Layout({ generatedAt, children }: { generatedAt: string; childre
         <div className="g-container">
           <p>
             Variant <strong>{variant}</strong>: {VARIANTS[variant].strategy} (
-            {VARIANTS[variant].framework}). Data as of {formatDate(generatedAt)}.{' '}
-            <Link href={p.method()}>How this page was made</Link>.
+            {VARIANTS[variant].framework}). Data as of {formatDate(generatedAt)}.
+            {renderedAt ? ` Page generated ${formatDateTime(renderedAt)}.` : ''}{' '}
+            <Link href={p.method()}>How this page was made, and its measurements</Link>.
           </p>
         </div>
       </footer>
@@ -294,12 +309,16 @@ export function EntryView({
         </dd>
       </dl>
       <p className="g-actions">
-        <a href={entry.buildUrl} rel="nofollow noopener">
-          Play the build
-        </a>
-        <a href={entry.sourceUrl} rel="nofollow noopener">
-          Source code
-        </a>
+        {entry.buildUrl ? (
+          <a href={entry.buildUrl} rel="nofollow noopener">
+            Play the build
+          </a>
+        ) : null}
+        {entry.sourceUrl ? (
+          <a href={entry.sourceUrl} rel="nofollow noopener">
+            Source code
+          </a>
+        ) : null}
         {like}
       </p>
     </article>
@@ -343,6 +362,23 @@ export function BoardView({ jam, board }: { jam: Jam; board: Board }) {
           ))}
         </tbody>
       </table>
+    </>
+  );
+}
+
+/** Streaming fallback of the ranking: the heading first, the table when its data arrives. */
+export function Loading({ jam }: { jam: Jam }) {
+  const { paths: p, Link } = useGallery();
+  return (
+    <>
+      <p className="g-crumbs">
+        <Link href={p.home()}>Jams</Link> / <Link href={p.jam(jam.slug)}>{jam.title}</Link> /
+        Ranking
+      </p>
+      <h1>Ranking of {jam.title}</h1>
+      <p role="status" className="g-muted">
+        Loading the ranking…
+      </p>
     </>
   );
 }
@@ -423,6 +459,13 @@ export function MethodView({ details }: { details: readonly [string, string][] }
             <dd>{v}</dd>
           </div>
         ))}
+        <div className="g-dl-row">
+          <dt>Measurements</dt>
+          <dd>
+            evidence/comparison.json and metrics/kata-metrics.{variant}.json in the kata repository
+            (vitals, kilobytes, freshness, server cost, build time).
+          </dd>
+        </div>
       </dl>
     </>
   );
@@ -495,9 +538,13 @@ export function SearchApp({
 }) {
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [query] = useState<SearchQuery>(() =>
-    typeof location === 'undefined' ? {} : parseSearch(new URLSearchParams(location.search)),
-  );
+  // The query is read after hydration: the server rendered without it, and reading location in
+  // the initial state made the first client render differ (hydration mismatch, code review CR-5).
+  const [query, setQuery] = useState<SearchQuery>({});
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only state after hydration
+    setQuery(parseSearch(new URLSearchParams(location.search)));
+  }, []);
   useEffect(() => {
     fetch(indexUrl)
       .then((r) =>

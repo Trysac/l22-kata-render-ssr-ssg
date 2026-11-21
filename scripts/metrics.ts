@@ -41,8 +41,9 @@ const load = json<{
   results: Record<
     'ssr' | 'isr',
     {
-      latencyMs: { p50: number; p90: number; p99: number };
+      latencyMs: { p50: number; p90: number; p97_5: number; p99: number };
       rps: number;
+      requests: number;
       non2xx: number;
       errors: number;
       cpuMsPerRequest: { server: number; api: number };
@@ -206,13 +207,12 @@ function variantDoc(v: V) {
     ...(server
       ? {
           runtime: {
+            // autocannon has no p95: p95Ms is left out rather than filled with p90 (CR-3, AR-3).
             p50Ms: server.latencyMs.p50,
-            p95Ms: server.latencyMs.p90,
             p99Ms: server.latencyMs.p99,
             errorRatePct:
-              Math.round(
-                ((server.non2xx + server.errors) / Math.max(1, server.rps * 120)) * 10000,
-              ) / 100,
+              Math.round(((server.non2xx + server.errors) / Math.max(1, server.requests)) * 10000) /
+              100,
             rssLoadMiB: server.rssMb.server,
           },
         }
@@ -228,7 +228,7 @@ function variantDoc(v: V) {
             lcpMs: s.lcpMs,
             inpMs: s.inpMs,
             cls: s.cls,
-            buildSeconds: builds[v] ?? builds[`${v}`] ?? 0,
+            buildSeconds: builds[v] ?? builds[v] ?? 0,
           },
         }
       : {}),
@@ -325,10 +325,14 @@ const kata = {
     },
     change: (changes ?? []).map((c) => ({
       scenario: c.scenario,
-      // Shared files once, plus every variant's own files.
+      // Shared files once, plus each app's own files once (islands' apps/ssg files are ssg's: CR-9).
       filesTouched:
         c.shared.filesTouched +
-        VARIANTS.reduce((n, v) => n + c.perVariant[v].filesTouched - c.shared.filesTouched, 0),
+        VARIANTS.filter((v) => v !== 'islands').reduce(
+          (n, v) => n + (c.perVariant[v].ownFiles ?? 0),
+          0,
+        ) +
+        Math.max(0, (c.perVariant.islands.ownFiles ?? 0) - (c.perVariant.ssg.ownFiles ?? 0)),
       linesAdded: VARIANTS.reduce((n, v) => Math.max(n, c.perVariant[v].linesAdded), 0),
       linesDeleted: VARIANTS.reduce((n, v) => Math.max(n, c.perVariant[v].linesDeleted), 0),
       testsBroken: VARIANTS.reduce((n, v) => n + c.perVariant[v].testsBroken, 0),

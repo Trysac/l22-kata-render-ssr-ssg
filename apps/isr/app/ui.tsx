@@ -28,10 +28,20 @@ const Link: LinkComponent = ({ href, className, children }) => (
   </NextLink>
 );
 
-export function Shell({ asOf, children }: { asOf: string; children: ReactNode }) {
+export function Shell({
+  asOf,
+  renderedAt,
+  children,
+}: {
+  asOf: string;
+  renderedAt: string;
+  children: ReactNode;
+}) {
   return (
     <GalleryProvider variant="isr" base={BASE} Link={Link}>
-      <Layout generatedAt={asOf}>{children}</Layout>
+      <Layout generatedAt={asOf} renderedAt={renderedAt}>
+        {children}
+      </Layout>
     </GalleryProvider>
   );
 }

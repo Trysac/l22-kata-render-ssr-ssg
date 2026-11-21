@@ -64,7 +64,14 @@ try {
       requests: total,
       non2xx: r.non2xx,
       errors: r.errors + r.timeouts,
-      latencyMs: { p50: r.latency.p50, p90: r.latency.p90, p99: r.latency.p99, max: r.latency.max },
+      // autocannon's percentiles: p50, p90, p97.5, p99 (no p95).
+      latencyMs: {
+        p50: r.latency.p50,
+        p90: r.latency.p90,
+        p97_5: r.latency.p97_5,
+        p99: r.latency.p99,
+        max: r.latency.max,
+      },
       cpuMsPerRequest: {
         server: Math.round(((serverCpu * 1000) / total) * 100) / 100,
         api: Math.round(((apiCpu * 1000) / total) * 100) / 100,

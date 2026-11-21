@@ -6,7 +6,7 @@ export const metadata = metadataOf(meta.notFound());
 
 export default function NotFound() {
   return (
-    <Shell asOf={AS_OF}>
+    <Shell asOf={AS_OF} renderedAt={new Date().toISOString()}>
       <NotFoundView />
     </Shell>
   );

@@ -61,10 +61,8 @@ function step(name: string, cmd: string, cwd: string, env: Record<string, string
       ...env,
     },
   });
-  if (r.status !== 0) {
-    console.error(`build-all: ${name} failed`);
-    process.exit(r.status ?? 1);
-  }
+  // Throw, not exit: the caller's finally blocks (stopping L13) must run (code review CR-6).
+  if (r.status !== 0) throw new Error(`build-all: ${name} failed`);
   times[name] = Math.round((Date.now() - t0) / 100) / 10;
 }
 
@@ -177,7 +175,10 @@ const timesFile = join(root, '.cache', 'build-times.json');
 const previous = existsSync(timesFile)
   ? (JSON.parse(readFileSync(timesFile, 'utf8')) as Record<string, number>)
   : {};
-writeFileSync(timesFile, JSON.stringify({ ...previous, ...times }, null, 2) + '\n');
+// Only builds of the seed snapshot into the normal outputs are build times; benchmark builds
+// (GALLERY, OUT_DIR) record their own timings (reviews CR-2, AR-2).
+if (!process.env.GALLERY && !process.env.OUT_DIR)
+  writeFileSync(timesFile, JSON.stringify({ ...previous, ...times }, null, 2) + '\n');
 console.log(
   `build-all: ${Object.entries(times)
     .map(([k, v]) => `${k} ${String(v)} s`)

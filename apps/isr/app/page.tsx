@@ -5,7 +5,9 @@ import { JsonLd } from './JsonLd';
 import { Home, Shell } from './ui';
 
 export const revalidate = 60;
-export const dynamicParams = true;
+// Every slug and entry is known at build time: unknown ones are 404 without an API call or a
+// cached render (security review SR-7).
+export const dynamicParams = false;
 
 async function load() {
   const src = api();
@@ -21,7 +23,7 @@ export async function generateMetadata() {
 export default async function Page() {
   const { jams, counts } = await load();
   return (
-    <Shell asOf={AS_OF}>
+    <Shell asOf={AS_OF} renderedAt={new Date().toISOString()}>
       <JsonLd data={meta.home(jams).jsonLd} />
       <Home jams={jams} counts={counts} />
     </Shell>

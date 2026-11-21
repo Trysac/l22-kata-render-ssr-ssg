@@ -8,6 +8,7 @@ import { SearchPage } from '../../lib/pages';
 import { gallery, variant } from '../../lib/data';
 import { meta } from '@gallery/routes';
 import { SearchApp } from '@gallery/ui';
+import StaticSearch from '../../components/StaticSearch.astro';
 
 const g = gallery();
 const base = import.meta.env.BASE_URL;
@@ -24,10 +25,5 @@ const indexUrl = `${base.replace(/\/$/, '')}/search-index.json`;
       <SearchPage variant={variant} base={base} asOf={g.asOf} jams={g.jams} />
     )
   }
-  {variant === 'ssg' ? <div id="g-search-config" data-index={indexUrl} data-base={base} hidden /> : null}
+  {variant === 'ssg' ? <StaticSearch indexUrl={indexUrl} base={base} /> : null}
 </Base>
-
-<script>
-  import { renderStaticSearch } from '../../scripts/search';
-  renderStaticSearch();
-</script>

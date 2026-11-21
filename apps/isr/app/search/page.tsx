@@ -24,7 +24,7 @@ export default async function Page({
     active ? src.allEntries().then((all) => search(all, query)) : Promise.resolve(null),
   ]);
   return (
-    <Shell asOf={AS_OF}>
+    <Shell asOf={AS_OF} renderedAt={new Date().toISOString()}>
       <SearchView key={JSON.stringify(query)} query={query} jams={jams} results={results} />
     </Shell>
   );

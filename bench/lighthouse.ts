@@ -1,7 +1,8 @@
 /**
  * Web vitals per variant (L22 §9, §11): Lighthouse 13 with its mobile profile (simulated slow 4G
  * and 4× CPU) on the six benchmark URLs of every variant, LH_RUNS runs each (default 3; the sheet's
- * 5 on a dedicated runner), the run with the median performance kept. INP (Lighthouse navigations
+ * 5 on a dedicated runner), the median of each metric kept per URL; the per-variant summary is
+ * the median of the six per-URL medians. INP (Lighthouse navigations
  * have none) is measured separately with Playwright, 4× CPU and web-vitals: typing in the search
  * box, the one interaction every variant has.
  *
@@ -57,6 +58,8 @@ async function once(url: string) {
       ttfbMs: Math.round(a['server-response-time']?.numericValue ?? 0),
       htmlKiB: Math.round((bytes('Document') / 1024) * 10) / 10,
       jsKiB: Math.round((bytes('Script') / 1024) * 10) / 10,
+      // Data the page fetches after load (CSR's API calls, the static search index).
+      fetchKiB: Math.round(((bytes('Fetch') + bytes('XHR')) / 1024) * 10) / 10,
       totalKiB: Math.round(((a['total-byte-weight']?.numericValue ?? 0) / 1024) * 10) / 10,
     };
   } finally {
@@ -104,11 +107,15 @@ try {
     const base = VARIANT_URLS[v];
     const perUrl: Record<string, Awaited<ReturnType<typeof once>>> = {};
     for (const p of BENCH_PATHS) {
-      const runs = [];
+      const runs: Awaited<ReturnType<typeof once>>[] = [];
       for (let i = 0; i < RUNS; i++) runs.push(await once(`${base}${p}`));
-      const sorted = [...runs].sort((x, y) => x.performance - y.performance);
-      const m = sorted[Math.floor((sorted.length - 1) / 2)];
-      if (!m) continue;
+      // The median of every metric on its own (architecture review AR-6), not the run with the
+      // median performance score.
+      const first = runs[0];
+      if (!first) continue;
+      const m = Object.fromEntries(
+        Object.keys(first).map((k) => [k, median(runs.map((r) => r[k as keyof typeof first]))]),
+      ) as typeof first;
       perUrl[p] = m;
       if (GATED.includes(v) && m.performance < 90)
         problems.push(`${v} ${p}: performance ${String(m.performance)} < 90`);
@@ -128,6 +135,8 @@ try {
       ttfbMs: med('ttfbMs'),
       htmlKiB: med('htmlKiB'),
       jsKiB: med('jsKiB'),
+      fetchKiB: med('fetchKiB'),
+      totalKiB: med('totalKiB'),
       inpMs: median(inps),
     };
     results[v] = { urls: perUrl, inpRunsMs: inps };

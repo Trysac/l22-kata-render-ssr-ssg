@@ -15,6 +15,7 @@ import {
   NotFoundView,
   SearchView,
 } from '@gallery/ui';
+import { BUILT_AT } from './data';
 
 interface Common {
   variant: 'ssg' | 'islands';
@@ -24,7 +25,9 @@ interface Common {
 
 const Shell = ({ variant, base, asOf, children }: Common & { children: ReactNode }) => (
   <GalleryProvider variant={variant} base={base}>
-    <Layout generatedAt={asOf}>{children}</Layout>
+    <Layout generatedAt={asOf} renderedAt={BUILT_AT}>
+      {children}
+    </Layout>
   </GalleryProvider>
 );
 

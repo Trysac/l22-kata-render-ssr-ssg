@@ -1,0 +1,139 @@
+[
+  {
+    "scenario": "CS1",
+    "before": "5e4eef3",
+    "after": "5550cb2",
+    "shared": {
+      "filesTouched": 3,
+      "linesAdded": 34,
+      "linesDeleted": 1
+    },
+    "regenerated": [],
+    "perVariant": {
+      "csr": {
+        "filesTouched": 3,
+        "linesAdded": 34,
+        "linesDeleted": 1,
+        "ownFiles": 0,
+        "testsBroken": 0
+      },
+      "ssr": {
+        "filesTouched": 3,
+        "linesAdded": 34,
+        "linesDeleted": 1,
+        "ownFiles": 0,
+        "testsBroken": 0
+      },
+      "ssg": {
+        "filesTouched": 3,
+        "linesAdded": 34,
+        "linesDeleted": 1,
+        "ownFiles": 0,
+        "testsBroken": 0
+      },
+      "isr": {
+        "filesTouched": 3,
+        "linesAdded": 34,
+        "linesDeleted": 1,
+        "ownFiles": 0,
+        "testsBroken": 0
+      },
+      "islands": {
+        "filesTouched": 3,
+        "linesAdded": 34,
+        "linesDeleted": 1,
+        "ownFiles": 0,
+        "testsBroken": 0
+      }
+    },
+    "files": [
+      {
+        "file": "packages/data/src/index.ts",
+        "added": 3,
+        "deleted": 0
+      },
+      {
+        "file": "packages/ui/src/index.tsx",
+        "added": 14,
+        "deleted": 1
+      },
+      {
+        "file": "tests/unit/ui.test.tsx",
+        "added": 17,
+        "deleted": 0
+      }
+    ]
+  },
+  {
+    "scenario": "CS4",
+    "before": "5c1a4eb",
+    "after": "d23068c",
+    "shared": {
+      "filesTouched": 3,
+      "linesAdded": 31,
+      "linesDeleted": 0
+    },
+    "regenerated": [
+      "data/gallery.json"
+    ],
+    "perVariant": {
+      "csr": {
+        "filesTouched": 3,
+        "linesAdded": 31,
+        "linesDeleted": 0,
+        "ownFiles": 0,
+        "testsBroken": 1
+      },
+      "ssr": {
+        "filesTouched": 3,
+        "linesAdded": 31,
+        "linesDeleted": 0,
+        "ownFiles": 0,
+        "testsBroken": 1
+      },
+      "ssg": {
+        "filesTouched": 3,
+        "linesAdded": 31,
+        "linesDeleted": 0,
+        "ownFiles": 0,
+        "testsBroken": 1
+      },
+      "isr": {
+        "filesTouched": 3,
+        "linesAdded": 31,
+        "linesDeleted": 0,
+        "ownFiles": 0,
+        "testsBroken": 1
+      },
+      "islands": {
+        "filesTouched": 3,
+        "linesAdded": 31,
+        "linesDeleted": 0,
+        "ownFiles": 0,
+        "testsBroken": 1
+      }
+    },
+    "files": [
+      {
+        "file": "data/gallery.json",
+        "added": 1,
+        "deleted": 2311
+      },
+      {
+        "file": "packages/data/src/index.ts",
+        "added": 3,
+        "deleted": 0
+      },
+      {
+        "file": "packages/ui/src/index.tsx",
+        "added": 17,
+        "deleted": 0
+      },
+      {
+        "file": "tests/unit/ui.test.tsx",
+        "added": 11,
+        "deleted": 0
+      }
+    ]
+  }
+]

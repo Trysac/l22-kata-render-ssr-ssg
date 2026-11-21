@@ -8,7 +8,7 @@
  *   node bench/scale.ts   → evidence/scale.json
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { runner, writeEvidence } from './common.ts';
 
@@ -71,8 +71,20 @@ for (const [label, gallery] of [
   console.log(`scale ${label} isr: ${String(seconds)} s, ${String(countHtml(app))} pages`);
   results[label] = row;
 }
+// The 10,000-entry set carries hostile titles (sheet §8): none may reach the HTML unescaped.
+const leaks: string[] = [];
+for (const v of ['ssg', 'islands'] as const) {
+  const dir = join(root, '.cache', `scale-scale-${v}`, 'jams', 'scale-jam-001');
+  for (const f of readdirSync(join(dir, 'entries'))) {
+    const html = readFileSync(join(dir, 'entries', f, 'index.html'), 'utf8');
+    if (html.includes('<script>alert') || html.includes('onerror=alert')) leaks.push(`${v} ${f}`);
+  }
+}
+// Leave the normal ISR build in place (architecture review AR-4): e2e and eval reuse .next.
+const isrNormal = timed(['scripts/build-all.ts', '--only', 'isr'], {});
 // Fixed-size bundles, for reference.
 results.bundles = {
+  isr: { seconds: isrNormal, note: 'prerendered from L13 (API), seed size: the normal build' },
   csr: { seconds: timed(['scripts/build-all.ts', '--only', 'csr'], {}) },
   ssr: { seconds: timed(['scripts/build-all.ts', '--only', 'ssr'], {}) },
 };
@@ -80,6 +92,7 @@ writeEvidence('scale', {
   schema: 'l22-scale.v1',
   measuredAt: new Date().toISOString(),
   runner: runner(),
-  note: 'ISR builds from a snapshot here; in normal runs it prerenders from L13. The last ISR build in .next is the scale one: run pnpm build afterwards.',
+  note: 'The seed and scale rows of ISR build from a snapshot (GALLERY), like SSG; bundles.isr is the normal build prerendering from L13 (it includes loading the seed into L13 when it is not running).',
+  hostileTitlesUnescaped: leaks,
   results,
 });

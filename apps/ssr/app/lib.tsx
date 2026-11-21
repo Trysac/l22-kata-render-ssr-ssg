@@ -1,6 +1,6 @@
 /** What every SSR route shares: the API source, the page shell and the head. */
 import type { ReactNode } from 'react';
-import { Link as RouterLink, type MetaDescriptor } from 'react-router';
+import { Link as RouterLink, useRouteLoaderData, type MetaDescriptor } from 'react-router';
 import { apiSource } from '@gallery/data';
 import type { PageMeta } from '@gallery/routes';
 import { GalleryProvider, Layout, type LinkComponent } from '@gallery/ui';
@@ -19,11 +19,17 @@ const Link: LinkComponent = ({ href, className, children }) => (
   </RouterLink>
 );
 
-export const Shell = ({ children }: { children: ReactNode }) => (
-  <GalleryProvider variant="ssr" base={BASE} Link={Link}>
-    <Layout generatedAt={AS_OF}>{children}</Layout>
-  </GalleryProvider>
-);
+export function Shell({ children }: { children: ReactNode }) {
+  // The request time, from the root loader: computed once on the server, so hydration matches.
+  const renderedAt = useRouteLoaderData<{ renderedAt?: string }>('root')?.renderedAt;
+  return (
+    <GalleryProvider variant="ssr" base={BASE} Link={Link}>
+      <Layout generatedAt={AS_OF} {...(renderedAt ? { renderedAt } : {})}>
+        {children}
+      </Layout>
+    </GalleryProvider>
+  );
+}
 
 export const canonicalOf = (m: PageMeta) =>
   new URL(`${BASE.replace(/\/$/, '')}${m.path}`, SITE).toString();

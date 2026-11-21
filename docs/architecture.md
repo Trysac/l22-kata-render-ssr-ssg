@@ -26,13 +26,13 @@ flowchart LR
 
 ## Variants
 
-| Variant | Framework | When the HTML is made | Data |
-|---|---|---|---|
-| csr | Vite 8 + React Router 8 (library) | in the browser, every visit | API at run time |
-| ssr | React Router 8 (framework), Node 24 | on the server, every request, streamed | API at run time |
-| ssg | Astro 7 | at build time, once | snapshot at build |
-| isr | Next.js 16 App Router | at build, then regenerated after 60 s or on demand | API when generated |
-| islands | Astro 7 + React islands | at build time, once; islands hydrate in the browser | snapshot at build |
+| Variant | Framework                           | When the HTML is made                               | Data               |
+| ------- | ----------------------------------- | --------------------------------------------------- | ------------------ |
+| csr     | Vite 8 + React Router 8 (library)   | in the browser, every visit                         | API at run time    |
+| ssr     | React Router 8 (framework), Node 24 | on the server, every request, streamed              | API at run time    |
+| ssg     | Astro 7                             | at build time, once                                 | snapshot at build  |
+| isr     | Next.js 16 App Router               | at build, then regenerated after 60 s or on demand  | API when generated |
+| islands | Astro 7 + React islands             | at build time, once; islands hydrate in the browser | snapshot at build  |
 
 Same components, same CSS, same routes, same tests. What differs is where and when the HTML is
 produced and how much JavaScript comes with it.

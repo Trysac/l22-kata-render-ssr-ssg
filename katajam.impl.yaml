@@ -22,11 +22,12 @@ commands:
   conformance: pnpm e2e
   bench: pnpm eval
 changeScenarios:
-  CS1: { status: pending }
+  CS1: { status: done, mergeCommit: b7aab73 }
   CS2: { status: pending }
   CS3: { status: pending }
-  CS4: { status: pending }
+  CS4: { status: done, mergeCommit: 950a537 }
   CS5: { status: pending }
 notes: >-
   CS1 and CS4 are the scenarios that reach the gallery (sheet §11); CS2, CS3 and CS5 have no
-  public-gallery surface.
+  public-gallery surface. The change branches were merged with --no-ff and deleted; tags
+  cs1-before/after and cs4-before/after keep their ends.

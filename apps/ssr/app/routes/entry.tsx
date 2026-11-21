@@ -1,4 +1,5 @@
 import { useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import { parseN } from '@gallery/data';
 import { meta as pageMeta } from '@gallery/routes';
 import { EntryView, LikeButton } from '@gallery/ui';
 import { api, canonicalOf, head, notFound, Shell } from '../lib';
@@ -6,7 +7,7 @@ import { api, canonicalOf, head, notFound, Shell } from '../lib';
 export async function loader({ params }: LoaderFunctionArgs) {
   const src = api();
   const slug = params.slug ?? '';
-  const [jam, entry] = await Promise.all([src.jam(slug), src.entry(slug, Number(params.n))]);
+  const [jam, entry] = await Promise.all([src.jam(slug), src.entry(slug, parseN(params.n) ?? 0)]);
   if (!jam || !entry) throw notFound();
   return { jam, entry };
 }

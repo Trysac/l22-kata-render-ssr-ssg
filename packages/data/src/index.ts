@@ -133,7 +133,8 @@ export function searchIndex(entries: readonly Entry[]): SearchIndexRow[] {
     n: e.n,
     t: e.title,
     m: e.teamName,
-    d: e.description.slice(0, 160),
+    // The full description: search must match the same words as in the API variants (CR-8).
+    d: e.description,
     a: e.aiDeclaration.used ? 1 : 0,
   }));
 }
@@ -217,6 +218,20 @@ const toJam = (j: Jam): Jam => ({
   extensions: (j.extensions ?? []).map((x) => ({ extendBy: { ...x.extendBy }, reason: x.reason, at: x.at })),
 });
 
+/** Links from data are shown only if they are https (security review SR-2). */
+export function httpsOnly(url: string): string {
+  try {
+    return new URL(url).protocol === 'https:' ? url : '';
+  } catch {
+    return '';
+  }
+}
+
+/** An entry position from a URL segment: digits only, no leading zero (code review CR-13). */
+export function parseN(segment: string | undefined): number | null {
+  return segment && /^[1-9]\d{0,5}$/.test(segment) ? Number(segment) : null;
+}
+
 const toEntry = (s: ApiSubmission, n: number): Entry => ({
   jamSlug: s.jamSlug,
   n,
@@ -225,8 +240,8 @@ const toEntry = (s: ApiSubmission, n: number): Entry => ({
   teamName: s.teamName,
   aiDeclaration: { used: s.aiDeclaration.used, tools: s.aiDeclaration.tools },
   coverSvg: s.coverSvg,
-  buildUrl: s.buildUrl,
-  sourceUrl: s.sourceUrl,
+  buildUrl: httpsOnly(s.buildUrl),
+  sourceUrl: httpsOnly(s.sourceUrl),
   late: s.late,
   version: s.version,
   updatedAt: s.updatedAt,
@@ -293,7 +308,9 @@ export function apiSource(baseUrl: string, opts: { fetch?: typeof fetch } = {}):
         params: { path: { slug } },
       });
       if (response.status === 404) return null;
-      if (!data) return null;
+      // Any other failure is an error, not "no board": a 404 would be cached by ISR and the dump
+      // would drop the page (code review CR-7).
+      if (!data) throw new Error(`leaderboard of ${slug}: HTTP ${String(response.status)}`);
       const b = data as unknown as ApiBoard;
       const pos = new Map(subs.map((s, i) => [s.id, { n: i + 1, title: s.title }]));
       return {

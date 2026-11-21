@@ -11,6 +11,7 @@ import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadSeed } from '../vendor/katajam-spec/seed/load-via-api.ts';
+import { killTree } from './proc.ts';
 
 export const L13_COMMIT = '00e684a';
 export const L13_DIR = resolve(
@@ -45,24 +46,28 @@ export async function startL13(port: number, opts: { seed?: boolean } = {}): Pro
   });
   const url = `http://127.0.0.1:${String(port)}`;
   const stop = () => {
-    child.kill();
+    killTree(child);
   };
-  for (let i = 0; i < 100; i++) {
-    if (child.exitCode !== null)
-      throw new Error(`l13: server exited with ${String(child.exitCode)}`);
-    try {
-      if ((await fetch(`${url}/api/v1/jams?limit=1`)).ok) break;
-    } catch {
-      /* not up yet */
+  // Every failure path stops the child: a leftover L13 would hold the port (code review CR-6).
+  try {
+    let up = false;
+    for (let i = 0; i < 150 && !up; i++) {
+      if (child.exitCode !== null)
+        throw new Error(`l13: server exited with ${String(child.exitCode)}`);
+      up = await fetch(`${url}/api/v1/jams?limit=1`).then(
+        (r) => r.ok,
+        () => false,
+      );
+      if (!up) await new Promise((r) => setTimeout(r, 200));
     }
-    await new Promise((r) => setTimeout(r, 200));
-  }
-  if (opts.seed !== false) {
-    const r = await loadSeed(url, () => undefined);
-    if (!r.ok) {
-      stop();
-      throw new Error('l13: seed did not load (fingerprint mismatch)');
+    if (!up) throw new Error('l13: server did not answer within 30 s');
+    if (opts.seed !== false) {
+      const r = await loadSeed(url, () => undefined);
+      if (!r.ok) throw new Error('l13: seed did not load (fingerprint mismatch)');
     }
+  } catch (e) {
+    stop();
+    throw e;
   }
   return { url, stop, child };
 }

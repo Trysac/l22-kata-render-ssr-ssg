@@ -2,6 +2,7 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { cpus, totalmem, type } from 'node:os';
+import { killTree } from '../scripts/proc.ts';
 
 export const VARIANT_URLS = {
   csr: 'http://127.0.0.1:22202/csr',
@@ -30,7 +31,7 @@ export async function startStack(): Promise<{ stop: () => void; child: ChildProc
   return {
     child,
     stop: () => {
-      child.kill('SIGTERM');
+      killTree(child);
     },
   };
 }

@@ -13,12 +13,15 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { startL13 } from './l13-server.ts';
+import { killTree, requireFree } from './proc.ts';
 
 export const PORTS = { l13: 22201, static: 22202, ssr: 22203, isr: 22204 } as const;
 const root = join(import.meta.dirname, '..');
 const api = `http://127.0.0.1:${String(PORTS.l13)}`;
 const children: ChildProcess[] = [];
 
+// A leftover server on any port would be measured instead of this build (code review CR-1).
+for (const port of Object.values(PORTS)) await requireFree(port);
 const l13 = await startL13(PORTS.l13);
 children.push(l13.child);
 const env = { ...process.env, KATAJAM_API: api };
@@ -56,7 +59,7 @@ const wait = async (url: string) => {
   throw new Error(`stack: ${url} did not answer`);
 };
 const stop = () => {
-  for (const c of children) c.kill();
+  for (const c of children) killTree(c);
 };
 process.on('SIGINT', stop);
 process.on('SIGTERM', stop);

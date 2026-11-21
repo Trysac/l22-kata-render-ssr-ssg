@@ -128,7 +128,11 @@ export function scaleGallery(
       ratingsCount: number;
     }[] = [];
     for (let i = 0; i < perJam; i++) {
-      const title = `${pick(WORDS)} ${pick(WORDS)}`.replace(/^./, (c) => c.toUpperCase());
+      // Every 50th entry has a hostile title and team (sheet §8: malicious titles in the data set).
+      const hostile = (j * perJam + i) % 50 === 0;
+      const title = hostile
+        ? '<script>alert(1)</script> "><img src=x onerror=alert(2)>'
+        : `${pick(WORDS)} ${pick(WORDS)}`.replace(/^./, (c) => c.toUpperCase());
       const teamName = `${pick(ADJ)} ${pick(NOUN)}`;
       const used = rand() < 0.3;
       entries.push({

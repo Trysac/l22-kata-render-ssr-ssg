@@ -18,6 +18,9 @@ export const source = () => snapshotSource(gallery());
 
 export const variant = import.meta.env.VARIANT as 'ssg' | 'islands';
 
+/** When this build ran: the 'page generated' time of every static page. */
+export const BUILT_AT = new Date().toISOString();
+
 export function counts(): Record<string, number> {
   const out: Record<string, number> = {};
   for (const e of gallery().entries) out[e.jamSlug] = (out[e.jamSlug] ?? 0) + 1;

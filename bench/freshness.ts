@@ -55,6 +55,9 @@ try {
     await sleep(1000);
   }
   await sleep(1500);
+  // The browser starts before the change, so CSR's figure is a page view, not a browser launch.
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
   const newTitle = `Renamed ${String(Date.now())}`;
   const put = await fetch(`${API}/api/v1/jams/${SLUG}/teams/${sub.teamId}/submission`, {
     method: 'PUT',
@@ -80,8 +83,6 @@ try {
   result.ssr = { seconds: ssrHtml.includes(newTitle) ? since() : null, how: 'next request' };
 
   // ---------------------------------------------------------------- CSR: one page load
-  const browser = await chromium.launch();
-  const page = await browser.newPage();
   await page.goto(`${VARIANT_URLS.csr}${path}`);
   const csrOk = await page
     .getByRole('heading', { level: 1, name: newTitle })
@@ -106,12 +107,12 @@ try {
   }
   result.isr = {
     seconds: isrSeconds,
-    how: 'revalidate = 60 s, polled every second (stale-while-revalidate)',
+    how: 'worst case: the change lands right after a regeneration; revalidate = 60 s, polled every second (stale-while-revalidate)',
   };
 
   // ---------------------------------------------------------------- ISR: on-demand revalidation
   const second = `Renamed again ${String(Date.now())}`;
-  await fetch(`${API}/api/v1/jams/${SLUG}/teams/${sub.teamId}/submission`, {
+  const put2 = await fetch(`${API}/api/v1/jams/${SLUG}/teams/${sub.teamId}/submission`, {
     method: 'PUT',
     headers: {
       'content-type': 'application/json',
@@ -126,12 +127,14 @@ try {
       aiDeclaration: sub.aiDeclaration,
     }),
   });
+  if (!put2.ok) throw new Error(`second rename failed: HTTP ${String(put2.status)}`);
   const t1 = Date.now();
   const secret = readFileSync('.cache/revalidate-secret', 'utf8');
-  await fetch(`${VARIANT_URLS.isr}/api/revalidate/?path=${encodeURIComponent(path)}`, {
+  const rv = await fetch(`${VARIANT_URLS.isr}/api/revalidate/?path=${encodeURIComponent(path)}`, {
     method: 'POST',
     headers: { 'x-revalidate-secret': secret },
   });
+  if (!rv.ok) throw new Error(`revalidation refused: HTTP ${String(rv.status)}`);
   let onDemand: number | null = null;
   while (Date.now() - t1 < 30_000) {
     const html = await (await fetch(`${VARIANT_URLS.isr}${path}`)).text();

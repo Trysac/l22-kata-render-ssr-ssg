@@ -8,8 +8,12 @@ import { timingSafeEqual } from 'node:crypto';
 
 export const dynamic = 'force-dynamic';
 
-const same = (a: string, b: string) =>
-  a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
+/** Constant time for equal-length inputs; byte lengths compared first (code review CR-14). */
+function same(a: string, b: string): boolean {
+  const x = Buffer.from(a);
+  const y = Buffer.from(b);
+  return x.length === y.length && timingSafeEqual(x, y);
+}
 
 export async function POST(request: Request) {
   const secret = process.env.REVALIDATE_SECRET ?? '';

@@ -3,7 +3,7 @@
  * every page is fetched from the KataJam API and rendered in the browser. The API is L13's core in
  * a service worker under /csr/ (no server), the same build the micro-frontends kata uses.
  */
-import { StrictMode, useEffect } from 'react';
+import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   createBrowserRouter,
@@ -19,6 +19,7 @@ import '@gallery/ui/gallery.css';
 import {
   apiSource,
   featured,
+  parseN,
   parseSearch,
   search,
   type Board,
@@ -79,6 +80,13 @@ function setHead(m: PageMeta) {
     el.setAttribute(attr, value);
   };
   set('meta[name="description"]', 'content', m.description);
+  // Not-found pages: noindex and no canonical, like the other variants (code review CR-12).
+  document.head.querySelector('meta[name="robots"]')?.remove();
+  if (m.noindex) {
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+    set('meta[name="robots"]', 'content', 'noindex');
+    return;
+  }
   set(
     'link[rel="canonical"]',
     'href',
@@ -104,7 +112,7 @@ async function jamLoader({ params }: LoaderFunctionArgs) {
 
 async function entryLoader({ params }: LoaderFunctionArgs) {
   const slug = params.slug ?? '';
-  const [jam, entry] = await Promise.all([api.jam(slug), api.entry(slug, Number(params.n))]);
+  const [jam, entry] = await Promise.all([api.jam(slug), api.entry(slug, parseN(params.n) ?? 0)]);
   if (!jam || !entry) throw new NotFound();
   return { jam, entry };
 }
@@ -197,12 +205,13 @@ function ErrorPage() {
 
 function Root() {
   const { pathname } = useLocation();
+  const [renderedAt] = useState(() => new Date().toISOString());
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
   return (
     <GalleryProvider variant="csr" base={BASE} Link={Link}>
-      <Layout generatedAt={AS_OF}>
+      <Layout generatedAt={AS_OF} renderedAt={renderedAt}>
         <Outlet />
       </Layout>
     </GalleryProvider>

@@ -24,7 +24,7 @@ const DETAILS: [string, string][] = [
 
 export default function Page() {
   return (
-    <Shell asOf={AS_OF}>
+    <Shell asOf={AS_OF} renderedAt={new Date().toISOString()}>
       <MethodView details={DETAILS} />
     </Shell>
   );

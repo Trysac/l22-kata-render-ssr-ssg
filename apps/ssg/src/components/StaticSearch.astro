@@ -1,0 +1,14 @@
+---
+/** SSG only: settings and the script that renders search results into the static form. */
+interface Props {
+  indexUrl: string;
+  base: string;
+}
+const { indexUrl, base } = Astro.props;
+---
+
+<div id="g-search-config" data-index={indexUrl} data-base={base} hidden></div>
+<script>
+  import { renderStaticSearch } from '../scripts/search';
+  renderStaticSearch();
+</script>

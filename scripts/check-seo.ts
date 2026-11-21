@@ -9,10 +9,11 @@
  *
  *   node scripts/check-seo.ts
  */
-import { spawn, type ChildProcess } from 'node:child_process';
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Gallery } from '../packages/data/src/index.ts';
 import { allPaths } from '../packages/routes/src/index.ts';
+import { killTree } from './proc.ts';
 
 const SITE = 'https://render.example.com';
 const ORIGINS = {
@@ -174,7 +175,7 @@ try {
     duplicateDescriptions: 0,
     missingCanonical: /rel="canonical"/.test(csr) ? 0 : 1,
     wrongCanonical: 0,
-    missingOpenGraph: 1,
+    missingOpenGraph: /property="og:title"/.test(csr) ? 0 : 1,
     invalidJsonLd: 0,
     jsonLdBlocks: 0,
     sitemapMissing: expected.length,
@@ -184,13 +185,25 @@ try {
     ],
   };
 } finally {
-  stack?.kill();
+  killTree(stack);
 }
 
 mkdirSync('evidence', { recursive: true });
 writeFileSync(
   'evidence/seo.json',
-  JSON.stringify({ schema: 'l22-seo.v1', expectedPages: expected.length, results }, null, 2) + '\n',
+  JSON.stringify(
+    {
+      schema: 'l22-seo.v1',
+      measuredAt: new Date().toISOString(),
+      commit: spawnSync('git', ['rev-parse', '--short', 'HEAD'], {
+        encoding: 'utf8',
+      }).stdout.trim(),
+      expectedPages: expected.length,
+      results,
+    },
+    null,
+    2,
+  ) + '\n',
 );
 let failed = false;
 for (const [v, r] of Object.entries(results)) {
