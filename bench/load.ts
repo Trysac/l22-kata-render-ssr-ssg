@@ -29,7 +29,9 @@ function usage(port: number): { cpuS: number; rssMb: number } {
     '$ws = ($p | Measure-Object WorkingSet64 -Sum).Sum',
     "'{0} {1}' -f $cpu, $ws",
   ].join('; ');
-  const out = execFileSync('powershell', ['-NoProfile', '-Command', ps], { encoding: 'utf8' }).trim();
+  const out = execFileSync('powershell', ['-NoProfile', '-Command', ps], {
+    encoding: 'utf8',
+  }).trim();
   const [cpu, ws] = out.split(' ');
   return { cpuS: Number(cpu), rssMb: Math.round(Number(ws) / 1024 / 1024) };
 }
@@ -64,8 +66,8 @@ try {
       errors: r.errors + r.timeouts,
       latencyMs: { p50: r.latency.p50, p90: r.latency.p90, p99: r.latency.p99, max: r.latency.max },
       cpuMsPerRequest: {
-        server: Math.round((serverCpu * 1000) / total * 100) / 100,
-        api: Math.round((apiCpu * 1000) / total * 100) / 100,
+        server: Math.round(((serverCpu * 1000) / total) * 100) / 100,
+        api: Math.round(((apiCpu * 1000) / total) * 100) / 100,
       },
       rssMb: { server: after.server.rssMb, api: after.api.rssMb },
       cost: {
@@ -74,7 +76,8 @@ try {
         vcpuHoursPerMonth: ceil4(vcpu) * 730,
         gbHoursPerMonth: ceil4(gb) * 730,
         usdPerMonthAt50Rps: null,
-        tariff: 'pending: prices to be verified on the provider page before the comparison run (spec docs/spec/metrics.md)',
+        tariff:
+          'pending: prices to be verified on the provider page before the comparison run (spec docs/spec/metrics.md)',
       },
     };
     console.log(`load ${v}: ${JSON.stringify(results[v])}`);
@@ -86,7 +89,13 @@ try {
 writeEvidence('load', {
   schema: 'l22-load.v1',
   measuredAt: new Date().toISOString(),
-  profile: { tool: 'autocannon 9', rate: RATE, seconds: SECONDS, connections: 10, urls: BENCH_PATHS },
+  profile: {
+    tool: 'autocannon 9',
+    rate: RATE,
+    seconds: SECONDS,
+    connections: 10,
+    urls: BENCH_PATHS,
+  },
   runner: runner(),
   note: 'Static variants (csr, ssg, islands) have no server of their own: their cost is the CDN.',
   results,

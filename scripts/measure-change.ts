@@ -41,7 +41,11 @@ const out = (['CS1', 'CS4'] as const).map((cs) => {
     })
     .filter((r) => !IGNORED.test(r.file));
   const body = git(['log', '-1', '--format=%B', `${tag}-after`]);
-  const trailer = body.split('\n').find((l) => l.startsWith('Tests-Broken: '))?.slice(14) ?? '';
+  const trailer =
+    body
+      .split('\n')
+      .find((l) => l.startsWith('Tests-Broken: '))
+      ?.slice(14) ?? '';
   const broken = Object.fromEntries(
     trailer
       .split(/\s+/)
@@ -63,7 +67,10 @@ const out = (['CS1', 'CS4'] as const).map((cs) => {
     perVariant: Object.fromEntries(
       VARIANTS.map((v) => {
         const own = rows.filter((r) => OWN[v].some((p) => r.file.startsWith(p)));
-        return [v, { ...sum([...own, ...shared]), ownFiles: own.length, testsBroken: broken[v] ?? 0 }];
+        return [
+          v,
+          { ...sum([...own, ...shared]), ownFiles: own.length, testsBroken: broken[v] ?? 0 },
+        ];
       }),
     ),
     files: rows,

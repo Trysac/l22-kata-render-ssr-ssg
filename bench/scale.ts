@@ -50,14 +50,24 @@ for (const [label, gallery] of [
   const row: Record<string, unknown> = {};
   for (const v of ['ssg', 'islands'] as const) {
     const out = join(root, '.cache', `scale-${label}-${v}`);
-    const seconds = timed(['scripts/build-all.ts', '--only', v], { GALLERY: gallery, OUT_DIR: out });
+    const seconds = timed(['scripts/build-all.ts', '--only', v], {
+      GALLERY: gallery,
+      OUT_DIR: out,
+    });
     row[v] = { seconds, pages: countHtml(out), outputMb: sizeMb(out) };
     console.log(`scale ${label} ${v}: ${String(seconds)} s, ${String(countHtml(out))} pages`);
   }
   // ISR from the same snapshot, prerendering every page (Next's build is the shared .next folder).
-  const seconds = timed(['scripts/build-all.ts', '--only', 'isr'], { GALLERY: gallery, KATAJAM_API: 'http://127.0.0.1:9' });
+  const seconds = timed(['scripts/build-all.ts', '--only', 'isr'], {
+    GALLERY: gallery,
+    KATAJAM_API: 'http://127.0.0.1:9',
+  });
   const app = join(root, 'apps', 'isr', '.next', 'server', 'app');
-  row.isr = { seconds, pages: countHtml(app), outputMb: sizeMb(join(root, 'apps', 'isr', '.next')) };
+  row.isr = {
+    seconds,
+    pages: countHtml(app),
+    outputMb: sizeMb(join(root, 'apps', 'isr', '.next')),
+  };
   console.log(`scale ${label} isr: ${String(seconds)} s, ${String(countHtml(app))} pages`);
   results[label] = row;
 }

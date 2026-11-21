@@ -1,14 +1,17 @@
 /**
  * The SSR variant's server: Node's http with React Router's request listener, a fresh CSP nonce per
  * request (through the router context), and the client assets from apps/ssr/build/client.
+ * Responses are gzip-compressed, as a production server or CDN would (the static variants are
+ * served compressed and `next start` compresses by default): devlog E016.
  *
  *   KATAJAM_API=http://127.0.0.1:22201 node scripts/serve-ssr.ts   → http://127.0.0.1:22203/ssr/
  */
 import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { createServer } from 'node:http';
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { extname, join, normalize, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import compression from 'compression';
 import { createRequestListener } from '@react-router/node';
 import { RouterContextProvider, type ServerBuild } from 'react-router';
 
@@ -34,7 +37,17 @@ const types: Record<string, string> = {
 };
 const client = join(app, 'client');
 
+const gzip = compression();
+
 createServer((req, res) => {
+  gzip(req as never, res as never, () => {
+    handle(req, res);
+  });
+}).listen(port, '127.0.0.1', () => {
+  console.log(`ssr on http://127.0.0.1:${String(port)}/ssr/`);
+});
+
+function handle(req: IncomingMessage, res: ServerResponse) {
   const path = new URL(req.url ?? '/', 'http://x').pathname;
   if (path.startsWith('/ssr/assets/')) {
     const file = normalize(join(client, path.slice('/ssr'.length)));
@@ -53,6 +66,4 @@ createServer((req, res) => {
     return;
   }
   listener(req, res);
-}).listen(port, '127.0.0.1', () => {
-  console.log(`ssr on http://127.0.0.1:${String(port)}/ssr/`);
-});
+}

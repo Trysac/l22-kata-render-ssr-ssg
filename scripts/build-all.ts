@@ -110,10 +110,12 @@ if (only.includes('isr')) {
   // ISR prerenders from the API at build time: use KATAJAM_API, or start L13 for the build.
   const api = process.env.KATAJAM_API ?? 'http://127.0.0.1:22201';
   // GALLERY (scale benchmark) builds from a snapshot: no API needed.
-  const reachable = Boolean(process.env.GALLERY) || await fetch(`${api}/api/v1/jams?limit=1`).then(
-    (r) => r.ok,
-    () => false,
-  );
+  const reachable =
+    Boolean(process.env.GALLERY) ||
+    (await fetch(`${api}/api/v1/jams?limit=1`).then(
+      (r) => r.ok,
+      () => false,
+    ));
   const l13 = reachable ? null : await startL13(22201);
   try {
     step('isr', 'next build', join(root, 'apps', 'isr'), {

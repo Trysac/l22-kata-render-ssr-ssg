@@ -34,6 +34,7 @@
   },
   "dependencies": {
     "@react-router/node": "8.5.2",
+    "compression": "1.8.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router": "8.5.2"
@@ -42,10 +43,13 @@
     "@axe-core/playwright": "4.14.0",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.1",
+    "@types/autocannon": "7.12.7",
+    "@types/compression": "1.8.1",
     "@types/node": "24.10.1",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "5.1.1",
+    "ajv": "8.20.0",
     "autocannon": "9.0.0",
     "eslint": "10.15.0",
     "eslint-plugin-react-hooks": "7.1.1",
