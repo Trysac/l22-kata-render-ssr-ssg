@@ -198,6 +198,23 @@ export function JamView({ jam, entries }: { jam: Jam; entries: readonly Entry[] 
         <dd>
           {formatDate(jam.schedule.startsAt)} to {formatDate(jam.schedule.judgingEndsAt)}
         </dd>
+        <dt>Submission deadline</dt>
+        <dd>{formatDate(jam.schedule.submissionDeadline)}</dd>
+        {jam.extensions?.length ? (
+          <>
+            <dt>Extensions</dt>
+            <dd>
+              {jam.extensions
+                .map(
+                  (x) =>
+                    `+${Object.entries(x.extendBy)
+                      .map(([k, n]) => `${String(n)} ${k}`)
+                      .join(' ')}: ${x.reason}`,
+                )
+                .join('; ')}
+            </dd>
+          </>
+        ) : null}
         <dt>AI policy</dt>
         <dd>{jam.aiPolicy}</dd>
         <dt>Criteria</dt>
