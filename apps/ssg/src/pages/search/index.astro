@@ -7,7 +7,7 @@ import Base from '../../layouts/Base.astro';
 import { SearchPage } from '../../lib/pages';
 import { gallery, variant } from '../../lib/data';
 import { meta } from '@gallery/routes';
-import { SearchApp, SearchView } from '@gallery/ui';
+import { SearchApp } from '@gallery/ui';
 
 const g = gallery();
 const base = import.meta.env.BASE_URL;
@@ -15,15 +15,15 @@ const indexUrl = `${base.replace(/\/$/, '')}/search-index.json`;
 ---
 
 <Base meta={meta.search()}>
-  <SearchPage variant={variant} base={base} asOf={g.asOf} jams={g.jams}>
-    {
-      variant === 'islands' ? (
+  {
+    variant === 'islands' ? (
+      <SearchPage variant={variant} base={base} asOf={g.asOf} jams={g.jams}>
         <SearchApp client:load jams={g.jams} indexUrl={indexUrl} variant={variant} base={base} />
-      ) : (
-        <SearchView query={{}} jams={g.jams} results={[]} status="" />
-      )
-    }
-  </SearchPage>
+      </SearchPage>
+    ) : (
+      <SearchPage variant={variant} base={base} asOf={g.asOf} jams={g.jams} />
+    )
+  }
   {variant === 'ssg' ? <div id="g-search-config" data-index={indexUrl} data-base={base} hidden /> : null}
 </Base>
 

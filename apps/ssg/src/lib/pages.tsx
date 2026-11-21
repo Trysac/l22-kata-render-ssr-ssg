@@ -56,7 +56,11 @@ export const BoardPage = (p: Common & { jam: Jam; board: Board }) => (
 
 /** The form renders on the server; results come from the client (script or island). */
 export const SearchPage = (p: Common & { jams: Jam[]; children?: ReactNode }) => (
-  <Shell {...p}>{p.children ?? <SearchView query={{}} jams={p.jams} results={null} />}</Shell>
+  <Shell {...p}>
+    {/* SSG: the form and an empty result list, filled by the search script. Rendered here, not
+        through a slot: a slot sits outside this React tree and would lose the base path. */}
+    {p.children ?? <SearchView query={{}} jams={p.jams} results={[]} status="" />}
+  </Shell>
 );
 
 export const MethodPage = (p: Common & { details: [string, string][] }) => (

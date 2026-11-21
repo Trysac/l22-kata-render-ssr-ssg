@@ -170,6 +170,8 @@ h2 {
   font-size: var(--size-text-sm);
 }
 .g-actions {
+  /* Same height with or without the like button, so every variant lays out alike. */
+  min-height: 2.25rem;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
