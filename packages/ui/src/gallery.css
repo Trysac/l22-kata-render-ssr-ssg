@@ -71,7 +71,7 @@ h2 {
 }
 .g-nav {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-2);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -161,6 +161,8 @@ h2 {
 }
 .g-dl dd {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .g-dl-row {
   display: contents;
@@ -171,7 +173,7 @@ h2 {
 }
 .g-actions {
   /* Same height with or without the like button, so every variant lays out alike. */
-  min-height: 2.25rem;
+  min-height: 44px;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
@@ -184,6 +186,7 @@ h2 {
   color: var(--text);
   border-radius: var(--radius-pill);
   padding: var(--space-1) var(--space-3);
+  min-height: 44px;
   cursor: pointer;
 }
 .g-like[aria-pressed='true'] {
@@ -222,6 +225,7 @@ h2 {
 .g-search select,
 .g-search button {
   font: inherit;
+  min-height: 44px;
   padding: var(--space-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -252,4 +256,43 @@ h2 {
   .g-table td:nth-child(5) {
     display: none;
   }
+}
+
+/* UX audit 2026-11-21: 44 px targets (WCAG 2.5.5) for the header, skip link and entry actions;
+   definition lists stack on phones instead of overflowing. */
+.g-skip,
+.g-brand,
+.g-nav a,
+.g-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.g-nav a {
+  padding-inline: var(--space-2);
+}
+@media (max-width: 480px) {
+  .g-dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .g-dl dd + dt,
+  .g-dl-row + .g-dl-row dt {
+    margin-top: var(--space-2);
+  }
+}
+/* Ranking: rank, score and ratings are numbers; align them on the right with tabular figures. */
+.g-table th:nth-child(1),
+.g-table td:nth-child(1),
+.g-table th:nth-child(4),
+.g-table td:nth-child(4),
+.g-table th:nth-child(5),
+.g-table td:nth-child(5) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.g-table th:nth-child(1),
+.g-table td:nth-child(1) {
+  width: 4.5rem;
+  padding-right: var(--space-4);
 }
