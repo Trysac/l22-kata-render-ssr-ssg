@@ -19,4 +19,6 @@ does not cross Astro slots (a slotted component lost the base path, devlog E008)
 ## Consequences
 
 The SSG/islands difference is exactly the islands. Measured cost of islands: Astro inlines its
-island runtime on every page that has one (HTML 433 KiB against 197 KiB gzip for the whole site).
+island runtime on every page that has one, so the islands site weighs about twice the SSG site in
+HTML (evidence/comparison.json, `htmlKiB` per variant). SSG and islands share one hashed CSP, so
+pure SSG pages also allow the island runtime's hashes they do not use (security review SR-11).

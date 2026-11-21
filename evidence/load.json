@@ -1,11 +1,11 @@
 {
   "schema": "l22-load.v1",
-  "measuredAt": "2026-11-21T13:55:18.857Z",
+  "measuredAt": "2026-11-21T15:00:42.260Z",
   "profile": {
     "tool": "autocannon 9",
     "rate": 50,
     "seconds": 120,
-    "connections": 10,
+    "connections": 50,
     "urls": [
       "/",
       "/jams/winter-echoes-2027/",
@@ -25,60 +25,65 @@
   "note": "Static variants (csr, ssg, islands) have no server of their own: their cost is the CDN.",
   "results": {
     "ssr": {
-      "rps": 13.3,
-      "requests": 1595,
+      "rps": 14.2,
+      "requests": 1707,
       "non2xx": 0,
       "errors": 0,
       "latencyMs": {
-        "p50": 381,
-        "p90": 874,
-        "p99": 1180,
-        "max": 1613
+        "p50": 1793,
+        "p90": 4389,
+        "p97_5": 5168,
+        "p99": 5685,
+        "max": 7596
       },
       "cpuMsPerRequest": {
-        "server": null,
-        "api": null
+        "server": 14.27,
+        "api": 74.67
       },
       "rssMb": {
-        "server": 253,
-        "api": 252
+        "server": 260,
+        "api": 260
       },
       "cost": {
-        "vcpuNeeded": null,
-        "gbNeeded": 0.5,
-        "vcpuHoursPerMonth": null,
-        "gbHoursPerMonth": 365,
+        "vcpuNeeded": 4.5,
+        "gbNeeded": 0.75,
+        "vcpuHoursPerMonth": 3285.0,
+        "gbHoursPerMonth": 547.5,
         "usdPerMonthAt50Rps": null,
         "tariff": "pending: prices to be verified on the provider page before the comparison run (spec docs/spec/metrics.md)"
-      }
+      },
+      "note": "reached 14.2 of 50 rps"
     },
     "isr": {
-      "rps": 49.4,
-      "requests": 5932,
+      "rps": 49.1,
+      "requests": 5885,
       "non2xx": 0,
       "errors": 0,
       "latencyMs": {
-        "p50": 314,
-        "p90": 719,
-        "p99": 1023,
-        "max": 1638
+        "p50": 600,
+        "p90": 1623,
+        "p97_5": 3054,
+        "p99": 3731,
+        "max": 4862
       },
       "cpuMsPerRequest": {
-        "server": null,
-        "api": null
+        "server": 4.51,
+        "api": 15.93
       },
       "rssMb": {
-        "server": 239,
-        "api": 242
+        "server": 382,
+        "api": 264
       },
       "cost": {
-        "vcpuNeeded": null,
-        "gbNeeded": 0.5,
-        "vcpuHoursPerMonth": null,
-        "gbHoursPerMonth": 365,
+        "vcpuNeeded": 1.25,
+        "gbNeeded": 0.75,
+        "vcpuHoursPerMonth": 912.5,
+        "gbHoursPerMonth": 547.5,
         "usdPerMonthAt50Rps": null,
         "tariff": "pending: prices to be verified on the provider page before the comparison run (spec docs/spec/metrics.md)"
-      }
+      },
+      "note": "reached 49.1 of 50 rps"
     }
-  }
+  },
+  "costNote": "vcpuNeeded = ceil4(CPU-ms per request x 50 / 1000), recomputed from the measured CPU per request (devlog E020)"
 }

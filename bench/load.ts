@@ -27,7 +27,8 @@ function usage(port: number): { cpuS: number; rssMb: number } {
     '$p = Get-Process -Id $ids -ErrorAction SilentlyContinue',
     '$cpu = ($p | ForEach-Object { $_.TotalProcessorTime.TotalSeconds } | Measure-Object -Sum).Sum',
     '$ws = ($p | Measure-Object WorkingSet64 -Sum).Sum',
-    "'{0} {1}' -f $cpu, $ws",
+    // Invariant culture: a Spanish Windows prints decimal commas (devlog E018).
+    "[string]::Format([cultureinfo]::InvariantCulture, '{0} {1}', $cpu, $ws)",
   ].join('; ');
   const out = execFileSync('powershell', ['-NoProfile', '-Command', ps], {
     encoding: 'utf8',
@@ -48,7 +49,8 @@ try {
     const before = { server: usage(PORTS[v]), api: usage(PORTS.api) };
     const r = await autocannon({
       url: origin,
-      connections: 10,
+      // Enough connections that the client never caps the rate (SSR at ~350 ms needs >17).
+      connections: 50,
       overallRate: RATE,
       duration: SECONDS,
       requests: BENCH_PATHS.map((p) => ({ method: 'GET' as const, path: `/${v}${p}` })),
@@ -57,7 +59,9 @@ try {
     const total = r.requests.total;
     const serverCpu = after.server.cpuS - before.server.cpuS;
     const apiCpu = after.api.cpuS - before.api.cpuS;
-    const vcpu = (serverCpu + apiCpu) / SECONDS; // cores busy at 50 rps
+    // Cores needed for 50 rps from the CPU time per request: valid also when the variant could
+    // not reach 50 rps (SSR saturates its API first; devlog E020).
+    const vcpu = ((serverCpu + apiCpu) / total) * RATE;
     const gb = (after.server.rssMb + after.api.rssMb) / 1024;
     results[v] = {
       rps: Math.round(r.requests.average * 10) / 10,
@@ -100,7 +104,7 @@ writeEvidence('load', {
     tool: 'autocannon 9',
     rate: RATE,
     seconds: SECONDS,
-    connections: 10,
+    connections: 50,
     urls: BENCH_PATHS,
   },
   runner: runner(),

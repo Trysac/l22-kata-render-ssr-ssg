@@ -1,0 +1,62 @@
+{
+  "schema": "l22-scale.v1",
+  "measuredAt": "2026-11-21T14:53:22.369Z",
+  "runner": {
+    "os": "Windows_NT (local laptop)",
+    "cpu": "AMD Ryzen 5 7520U with Radeon Graphics",
+    "vcpu": 8,
+    "memoryGb": 14,
+    "shared": true
+  },
+  "note": "The seed and scale rows of ISR build from a snapshot (GALLERY), like SSG; bundles.isr is the normal build prerendering from L13 (it includes loading the seed into L13 when it is not running).",
+  "hostileTitlesUnescaped": [],
+  "results": {
+    "seed": {
+      "ssg": {
+        "seconds": 4.4,
+        "pages": 111,
+        "outputMb": 0.9
+      },
+      "islands": {
+        "seconds": 4.7,
+        "pages": 111,
+        "outputMb": 1.5
+      },
+      "isr": {
+        "seconds": 11,
+        "pages": 111,
+        "outputMb": 51.4
+      }
+    },
+    "scale": {
+      "ssg": {
+        "seconds": 91.9,
+        "pages": 11004,
+        "outputMb": 68.6
+      },
+      "islands": {
+        "seconds": 130.4,
+        "pages": 11004,
+        "outputMb": 126.2
+      },
+      "isr": {
+        "seconds": 942.7,
+        "pages": 11004,
+        "outputMb": 517.2
+      }
+    },
+    "bundles": {
+      "isr": {
+        "seconds": 169.4,
+        "note": "prerendered from L13 (API), seed size: the normal build"
+      },
+      "csr": {
+        "seconds": 1.5
+      },
+      "ssr": {
+        "seconds": 2.2
+      }
+    }
+  },
+  "hostileCheck": "20000 entry pages of both builds checked; markup outside attribute values only (devlog E019)"
+}

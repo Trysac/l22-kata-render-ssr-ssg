@@ -10,7 +10,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { runner, writeEvidence } from './common.ts';
+import { hostileMarkup, runner, writeEvidence } from './common.ts';
 
 const root = process.cwd();
 const countHtml = (dir: string): number =>
@@ -77,7 +77,7 @@ for (const v of ['ssg', 'islands'] as const) {
   const dir = join(root, '.cache', `scale-scale-${v}`, 'jams', 'scale-jam-001');
   for (const f of readdirSync(join(dir, 'entries'))) {
     const html = readFileSync(join(dir, 'entries', f, 'index.html'), 'utf8');
-    if (html.includes('<script>alert') || html.includes('onerror=alert')) leaks.push(`${v} ${f}`);
+    if (hostileMarkup(html)) leaks.push(`${v} ${f}`);
   }
 }
 // Leave the normal ISR build in place (architecture review AR-4): e2e and eval reuse .next.

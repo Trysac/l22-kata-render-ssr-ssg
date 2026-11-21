@@ -1,5 +1,7 @@
 {
   "schema": "l22-seo.v1",
+  "measuredAt": "2026-11-21T14:05:52.181Z",
+  "commit": "c054406",
   "expectedPages": 109,
   "results": {
     "ssg": {

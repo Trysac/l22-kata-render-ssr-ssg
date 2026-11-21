@@ -57,3 +57,13 @@ export function writeEvidence(name: string, data: unknown): void {
 }
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Executable hostile markup in built HTML: `<script>alert` or an `<img … onerror=` tag outside
+ * quoted attribute values. Inside a double-quoted attribute (quotes escaped) `<script>` is inert
+ * text, so attribute values are removed before looking.
+ */
+export function hostileMarkup(html: string): boolean {
+  const outsideAttributes = html.replace(/="[^"]*"/g, '=""');
+  return /<script>alert|<img src=x onerror=/.test(outsideAttributes);
+}

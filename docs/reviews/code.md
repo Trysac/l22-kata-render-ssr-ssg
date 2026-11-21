@@ -1,0 +1,20 @@
+# Code review
+
+Resolution commit `c054406`.
+
+| ID    | Severity   | Finding                                                                                                                                 | Resolution                                                                                  |
+| ----- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| CR-1  | high       | On Windows `kill()` ends only the stack process: L13 and the servers were orphaned on their ports, and a stale server could be measured | `scripts/proc.ts`: tree kill (taskkill /T), every port checked free before the stack starts |
+| CR-2  | medium     | Benchmark builds overwrote the recorded build times                                                                                     | build-all records times only for normal builds                                              |
+| CR-3  | medium     | p90 published as p95                                                                                                                    | p95 left out (autocannon has none); p97.5 kept in evidence                                  |
+| CR-4  | medium     | Error rate assumed 120 s                                                                                                                | divided by the requests made                                                                |
+| CR-5  | medium     | Islands search island read the URL in its first render: hydration mismatch                                                              | query read after hydration                                                                  |
+| CR-6  | medium/low | A failed build or L13 start left L13 running                                                                                            | steps throw; every failure path stops the child                                             |
+| CR-7  | medium/low | A failing leaderboard API call became "no board" (cached 404 in ISR, page dropped by the dump)                                          | non-404 failures throw                                                                      |
+| CR-8  | low        | Static index cut descriptions at 160 characters                                                                                         | full descriptions                                                                           |
+| CR-9  | low        | `apps/ssg` files counted twice for the kata total                                                                                       | counted once                                                                                |
+| CR-10 | low        | CSR freshness included a browser launch; second rename and revalidation unchecked                                                       | browser started before the change; responses checked                                        |
+| CR-11 | low        | Proxy error after headers would crash the test server                                                                                   | headersSent guarded                                                                         |
+| CR-12 | low        | CSR not-found pages had a canonical and no noindex                                                                                      | same head as the other variants                                                             |
+| CR-13 | low        | `/entries/01/`, `/entries/1e0/` answered 200 in CSR, SSR, ISR                                                                           | strict positive integers (`parseN`)                                                         |
+| CR-14 | low        | Non-ASCII secrets of equal string length threw in the revalidation route                                                                | byte lengths compared                                                                       |

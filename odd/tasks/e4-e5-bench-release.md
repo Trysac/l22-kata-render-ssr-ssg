@@ -13,10 +13,10 @@ Runner: `pnpm run ci`
 ## Tasks
 | ID | Task | Specs | Route | Status | Commit |
 |---|---|---|---|---|---|
-| T1 | Benchmarks: Lighthouse + INP, freshness, autocannon load, 10,000-page build | S1 | inline | in-progress | |
+| T1 | Benchmarks: Lighthouse + INP, freshness, autocannon load, 10,000-page build | S1 | inline | done | c054406 |
 | T2 | CS1 AI usage criterion in the gallery | S2 | inline | done | b7aab73 |
 | T3 | CS4 deadline and extensions | S2 | inline | done | 950a537 |
-| T4 | Metrics, README EN/ES with decision matrix | S1 | inline | pending | |
-| T5 | Three independent reviews and fixes | S3 | subagents | pending | |
-| T6 | v1.0.0 tag and release evidence | S3 | inline | pending | |
+| T4 | Metrics, README EN/ES with decision matrix | S1 | inline | done | v1.0.0 |
+| T5 | Three independent reviews and fixes | S3 | subagents | done | c054406 |
+| T6 | v1.0.0 tag and release evidence | S3 | inline | done | v1.0.0 |
 | T7 | Deploy the static variants to Cloudflare Pages | S3 | needs-miguel | blocked | |

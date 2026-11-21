@@ -90,15 +90,26 @@ createServer((req, res) => {
     const target = new URL(
       proxy.target + rawPath.pathname.slice(proxy.prefix.length) + rawPath.search,
     );
-    const upstream = request(
-      target,
-      { method: req.method, headers: { ...req.headers, host: target.host } },
-      (up) => {
-        res.writeHead(up.statusCode ?? 502, up.headers);
-        up.pipe(res);
-      },
-    );
-    upstream.on('error', () => res.writeHead(502).end('bad gateway'));
+    // Only the headers an API call needs go upstream; responses come back with the same safety
+    // headers as the site (security review SR-5).
+    const forward: Record<string, string> = { host: target.host };
+    for (const h of ['accept', 'accept-encoding', 'content-type', 'authorization']) {
+      const v = req.headers[h];
+      if (typeof v === 'string') forward[h] = v;
+    }
+    const upstream = request(target, { method: req.method, headers: forward }, (up) => {
+      res.writeHead(up.statusCode ?? 502, {
+        ...up.headers,
+        'x-content-type-options': 'nosniff',
+        'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+      });
+      up.pipe(res);
+    });
+    upstream.on('error', () => {
+      // An error after the headers went out can only close the response (code review CR-11).
+      if (res.headersSent) res.destroy();
+      else res.writeHead(502).end('bad gateway');
+    });
     req.pipe(upstream);
     return;
   }
@@ -137,7 +148,9 @@ createServer((req, res) => {
     const parts = path.split('/').filter(Boolean);
     let nf = join(root, '404.html');
     for (let i = parts.length; i >= 0; i--) {
-      const candidate = join(root, ...parts.slice(0, i), '404.html');
+      const candidate = normalize(join(root, ...parts.slice(0, i), '404.html'));
+      // Same containment as every other file: never a 404.html outside the site (SR-4).
+      if (!candidate.startsWith(root + sep)) continue;
       if (existsSync(candidate)) {
         nf = candidate;
         break;

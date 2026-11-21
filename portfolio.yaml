@@ -19,8 +19,8 @@ problem: >-
   Teams pick a rendering strategy by fashion. Assumption: the same gallery built five ways, with
   the same data, design and tests, shows what each strategy wins and loses.
 outcomes:
-  - One gallery as CSR, streaming SSR, SSG, ISR and islands, pixel-identical across all five.
-  - The same 12 flows, accessibility and SEO checks pass on every variant.
+  - One gallery as CSR, streaming SSR, SSG, ISR and islands, matching within 1 % of pixels.
+  - The same 12 flows and accessibility checks pass on every variant; SEO without JS on four.
   - Web vitals, data freshness, server cost and a 10,000-page build measured side by side.
   - A decision matrix built from the numbers, with when not to use each strategy.
 evidence:

@@ -7,6 +7,8 @@ import {
   collect,
   featured,
   fromIndex,
+  httpsOnly,
+  parseN,
   parseSearch,
   search,
   searchIndex,
@@ -85,6 +87,22 @@ describe('search (every variant)', () => {
       }),
       { numRuns: 60 },
     );
+  });
+});
+
+describe('untrusted values from the data', () => {
+  it('keeps only https links', () => {
+    expect(httpsOnly('https://b.test/x')).toBe('https://b.test/x');
+    expect(httpsOnly('javascript:alert(1)')).toBe('');
+    expect(httpsOnly('http://b.test/x')).toBe('');
+    expect(httpsOnly('data:text/html,<script>')).toBe('');
+    expect(httpsOnly('not a url')).toBe('');
+  });
+  it('accepts entry positions as plain positive integers only', () => {
+    expect(parseN('1')).toBe(1);
+    expect(parseN('37')).toBe(37);
+    for (const bad of ['0', '01', '1e0', '1.0', '-1', '', undefined, '9999999'])
+      expect(parseN(bad)).toBeNull();
   });
 });
 

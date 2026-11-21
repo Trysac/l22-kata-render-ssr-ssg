@@ -19,4 +19,9 @@ duration. Results are marked indicative (shared laptop) in kata-metrics.
 
 ## Consequences
 
-Figures compare variants on one machine; absolute values differ from a CI runner.
+Figures compare variants on one machine; absolute values differ from a CI runner. Known small
+asymmetries (architecture review AR-12): the static test server gzips synchronously per request,
+the SSR server compresses with `compression` (no explicit flush while streaming), Next compresses
+itself, and CSR's API calls pass through a local proxy hop. ISR's freshness figure is a worst case
+(the change lands right after a regeneration); SSG and islands freshness excludes the deploy
+upload.

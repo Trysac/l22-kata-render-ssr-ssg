@@ -11,7 +11,9 @@ stable version; React Router 8.5.2 is current.
 
 React Router 8.5.2 (framework mode, `ssr: true`, basename `/ssr/`), rendered with
 `renderToPipeableStream`: browsers get the shell when it is ready, crawlers (isbot) the whole
-document. A small Node server (`scripts/serve-ssr.ts`, `@react-router/node` request listener) sets a
+document. Streaming is real where it matters: the ranking page awaits the jam and streams the
+ranking (Suspense + `Await`); the other pages await their data before the shell (the first version
+awaited everything everywhere, so "streaming" was nominal: architecture review AR-1). A small Node server (`scripts/serve-ssr.ts`, `@react-router/node` request listener) sets a
 fresh CSP nonce per request through the router context; `entry.server` puts it on the header and on
 every script.
 

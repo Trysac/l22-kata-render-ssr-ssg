@@ -1,0 +1,120 @@
+{
+  "schema": "project-release.v1",
+  "repo": "Trysac/l22-kata-render-ssr-ssg",
+  "version": "1.0.0",
+  "tag": "v1.0.0",
+  "date": "2026-11-21",
+  "url": null,
+  "screenshots": [],
+  "metrics": {
+    "csr": {
+      "lighthouse": {
+        "performance": 100,
+        "lcpMs": 790.5,
+        "tbtMs": 0,
+        "cls": 0,
+        "ttfbMs": 1,
+        "htmlKiB": 0.9,
+        "jsKiB": 104.2,
+        "fetchKiB": 55.5,
+        "totalKiB": 162.8,
+        "inpMs": 32
+      },
+      "freshnessSeconds": 0.3,
+      "build": {
+        "seedSeconds": 0.7,
+        "seedPages": null,
+        "scaleSeconds": 1.5,
+        "scalePages": null
+      }
+    },
+    "ssr": {
+      "lighthouse": {
+        "performance": 100,
+        "lcpMs": 771,
+        "tbtMs": 0,
+        "cls": 0,
+        "ttfbMs": 80.5,
+        "htmlKiB": 4.95,
+        "jsKiB": 119.25,
+        "fetchKiB": 0.6499999999999999,
+        "totalKiB": 126.80000000000001,
+        "inpMs": 24
+      },
+      "freshnessSeconds": 0.1,
+      "build": {
+        "seedSeconds": 2.1,
+        "seedPages": null,
+        "scaleSeconds": 2.2,
+        "scalePages": null
+      }
+    },
+    "ssg": {
+      "lighthouse": {
+        "performance": 100,
+        "lcpMs": 751.5,
+        "tbtMs": 0,
+        "cls": 0,
+        "ttfbMs": 1,
+        "htmlKiB": 2.25,
+        "jsKiB": 0,
+        "fetchKiB": 0,
+        "totalKiB": 4.6,
+        "inpMs": 16
+      },
+      "freshnessSeconds": 5,
+      "build": {
+        "seedSeconds": 4.4,
+        "seedPages": 111,
+        "scaleSeconds": 91.9,
+        "scalePages": 11004
+      }
+    },
+    "isr": {
+      "lighthouse": {
+        "performance": 98.5,
+        "lcpMs": 762.5,
+        "tbtMs": 124.5,
+        "cls": 0,
+        "ttfbMs": 3,
+        "htmlKiB": 4.7,
+        "jsKiB": 143.7,
+        "fetchKiB": 29.5,
+        "totalKiB": 182.60000000000002,
+        "inpMs": 24
+      },
+      "freshnessSeconds": 59.2,
+      "build": {
+        "seedSeconds": 11,
+        "seedPages": 111,
+        "scaleSeconds": 942.7,
+        "scalePages": 11004
+      }
+    },
+    "islands": {
+      "lighthouse": {
+        "performance": 100,
+        "lcpMs": 751.5,
+        "tbtMs": 0,
+        "cls": 0,
+        "ttfbMs": 1,
+        "htmlKiB": 4.300000000000001,
+        "jsKiB": 36.9,
+        "fetchKiB": 0,
+        "totalKiB": 43.45,
+        "inpMs": 24
+      },
+      "freshnessSeconds": 5.3,
+      "build": {
+        "seedSeconds": 4.7,
+        "seedPages": 111,
+        "scaleSeconds": 130.4,
+        "scalePages": 11004
+      }
+    }
+  },
+  "text": {
+    "en": "One gallery, five rendering strategies, 10,000 pages: SSG ships 0 KiB of JavaScript and builds 11,004 pages in 91.9 s; ISR shows a change within 59.2 s (or at once on demand) but takes 942.7 s to build them; SSR is always fresh and saturates at 14 rps on its API; CSR is invisible to crawlers.",
+    "es": "Una galería, cinco estrategias, 10.000 páginas: SSG envía 0 KiB de JavaScript y construye 11.004 páginas en 91.9 s; ISR muestra un cambio en 59.2 s (o al instante a demanda) pero tarda 942.7 s en construirlas; SSR siempre está al día y se satura en 14 rps por su API; CSR es invisible para los buscadores."
+  }
+}

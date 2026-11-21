@@ -40,4 +40,5 @@ produced and how much JavaScript comes with it.
 ## Local stack
 
 `scripts/stack.ts`: L13 seeded (22201), the static site with the CSR test build and the API proxy
-(22202), SSR (22203), ISR (22204). Playwright, the SEO crawl and every benchmark start it.
+(22202), SSR (22203), ISR (22204). Playwright, the SEO crawl and the Lighthouse, freshness and
+load benchmarks start it; the scale benchmark only builds.

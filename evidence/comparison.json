@@ -1,0 +1,360 @@
+{
+  "schema": "l22-comparison.v1",
+  "commit": "c054406",
+  "measuredAt": "2026-11-21T15:03:47Z",
+  "variants": {
+    "csr": {
+      "lighthouse": {
+        "performance": 100,
+        "lcpMs": 790.5,
+        "tbtMs": 0,
+        "cls": 0,
+        "ttfbMs": 1,
+        "htmlKiB": 0.9,
+        "jsKiB": 104.2,
+        "fetchKiB": 55.5,
+        "totalKiB": 162.8,
+        "inpMs": 32
+      },
+      "indexableWithoutJs": "0/1",
+      "freshnessSeconds": 0.3,
+      "server": null,
+      "build": {
+        "seedSeconds": 0.7,
+        "seedPages": null,
+        "scaleSeconds": 1.5,
+        "scalePages": null
+      },
+      "loc": {
+        "app": 296,
+        "shared": 1447
+      },
+      "e2e": {
+        "pass": 24,
+        "total": 24
+      }
+    },
+    "ssr": {
+      "lighthouse": {
+        "performance": 100,
+        "lcpMs": 771,
+        "tbtMs": 0,
+        "cls": 0,
+        "ttfbMs": 80.5,
+        "htmlKiB": 4.95,
+        "jsKiB": 119.25,
+        "fetchKiB": 0.6499999999999999,
+        "totalKiB": 126.80000000000001,
+        "inpMs": 24
+      },
+      "indexableWithoutJs": "109/109",
+      "freshnessSeconds": 0.1,
+      "server": {
+        "rps": 14.2,
+        "requests": 1707,
+        "non2xx": 0,
+        "errors": 0,
+        "latencyMs": {
+          "p50": 1793,
+          "p90": 4389,
+          "p97_5": 5168,
+          "p99": 5685,
+          "max": 7596
+        },
+        "cpuMsPerRequest": {
+          "server": 14.27,
+          "api": 74.67
+        },
+        "rssMb": {
+          "server": 260,
+          "api": 260
+        },
+        "cost": {
+          "vcpuNeeded": 4.5,
+          "gbNeeded": 0.75,
+          "vcpuHoursPerMonth": 3285,
+          "gbHoursPerMonth": 547.5,
+          "usdPerMonthAt50Rps": null,
+          "tariff": "pending: prices to be verified on the provider page before the comparison run (spec docs/spec/metrics.md)"
+        },
+        "note": "reached 14.2 of 50 rps"
+      },
+      "build": {
+        "seedSeconds": 2.1,
+        "seedPages": null,
+        "scaleSeconds": 2.2,
+        "scalePages": null
+      },
+      "loc": {
+        "app": 369,
+        "shared": 1447
+      },
+      "e2e": {
+        "pass": 24,
+        "total": 24
+      }
+    },
+    "ssg": {
+      "lighthouse": {
+        "performance": 100,
+        "lcpMs": 751.5,
+        "tbtMs": 0,
+        "cls": 0,
+        "ttfbMs": 1,
+        "htmlKiB": 2.25,
+        "jsKiB": 0,
+        "fetchKiB": 0,
+        "totalKiB": 4.6,
+        "inpMs": 16
+      },
+      "indexableWithoutJs": "109/109",
+      "freshnessSeconds": 5,
+      "server": null,
+      "build": {
+        "seedSeconds": 4.4,
+        "seedPages": 111,
+        "scaleSeconds": 91.9,
+        "scalePages": 11004
+      },
+      "loc": {
+        "app": 391,
+        "shared": 1447
+      },
+      "e2e": {
+        "pass": 24,
+        "total": 24
+      }
+    },
+    "isr": {
+      "lighthouse": {
+        "performance": 98.5,
+        "lcpMs": 762.5,
+        "tbtMs": 124.5,
+        "cls": 0,
+        "ttfbMs": 3,
+        "htmlKiB": 4.7,
+        "jsKiB": 143.7,
+        "fetchKiB": 29.5,
+        "totalKiB": 182.60000000000002,
+        "inpMs": 24
+      },
+      "indexableWithoutJs": "109/109",
+      "freshnessSeconds": 59.2,
+      "freshnessOnDemandSeconds": 0.1,
+      "server": {
+        "rps": 49.1,
+        "requests": 5885,
+        "non2xx": 0,
+        "errors": 0,
+        "latencyMs": {
+          "p50": 600,
+          "p90": 1623,
+          "p97_5": 3054,
+          "p99": 3731,
+          "max": 4862
+        },
+        "cpuMsPerRequest": {
+          "server": 4.51,
+          "api": 15.93
+        },
+        "rssMb": {
+          "server": 382,
+          "api": 264
+        },
+        "cost": {
+          "vcpuNeeded": 1.25,
+          "gbNeeded": 0.75,
+          "vcpuHoursPerMonth": 912.5,
+          "gbHoursPerMonth": 547.5,
+          "usdPerMonthAt50Rps": null,
+          "tariff": "pending: prices to be verified on the provider page before the comparison run (spec docs/spec/metrics.md)"
+        },
+        "note": "reached 49.1 of 50 rps"
+      },
+      "build": {
+        "seedSeconds": 11,
+        "seedPages": 111,
+        "scaleSeconds": 942.7,
+        "scalePages": 11004
+      },
+      "loc": {
+        "app": 372,
+        "shared": 1447
+      },
+      "e2e": {
+        "pass": 24,
+        "total": 24
+      }
+    },
+    "islands": {
+      "lighthouse": {
+        "performance": 100,
+        "lcpMs": 751.5,
+        "tbtMs": 0,
+        "cls": 0,
+        "ttfbMs": 1,
+        "htmlKiB": 4.300000000000001,
+        "jsKiB": 36.9,
+        "fetchKiB": 0,
+        "totalKiB": 43.45,
+        "inpMs": 24
+      },
+      "indexableWithoutJs": "109/109",
+      "freshnessSeconds": 5.3,
+      "server": null,
+      "build": {
+        "seedSeconds": 4.7,
+        "seedPages": 111,
+        "scaleSeconds": 130.4,
+        "scalePages": 11004
+      },
+      "loc": {
+        "app": 3,
+        "shared": 1447
+      },
+      "e2e": {
+        "pass": 24,
+        "total": 24
+      }
+    }
+  },
+  "changeScenarios": [
+    {
+      "scenario": "CS1",
+      "before": "5e4eef3",
+      "after": "5550cb2",
+      "shared": {
+        "filesTouched": 3,
+        "linesAdded": 34,
+        "linesDeleted": 1
+      },
+      "regenerated": [],
+      "perVariant": {
+        "csr": {
+          "filesTouched": 3,
+          "linesAdded": 34,
+          "linesDeleted": 1,
+          "ownFiles": 0,
+          "testsBroken": 0
+        },
+        "ssr": {
+          "filesTouched": 3,
+          "linesAdded": 34,
+          "linesDeleted": 1,
+          "ownFiles": 0,
+          "testsBroken": 0
+        },
+        "ssg": {
+          "filesTouched": 3,
+          "linesAdded": 34,
+          "linesDeleted": 1,
+          "ownFiles": 0,
+          "testsBroken": 0
+        },
+        "isr": {
+          "filesTouched": 3,
+          "linesAdded": 34,
+          "linesDeleted": 1,
+          "ownFiles": 0,
+          "testsBroken": 0
+        },
+        "islands": {
+          "filesTouched": 3,
+          "linesAdded": 34,
+          "linesDeleted": 1,
+          "ownFiles": 0,
+          "testsBroken": 0
+        }
+      },
+      "files": [
+        {
+          "file": "packages/data/src/index.ts",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "file": "packages/ui/src/index.tsx",
+          "added": 14,
+          "deleted": 1
+        },
+        {
+          "file": "tests/unit/ui.test.tsx",
+          "added": 17,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "scenario": "CS4",
+      "before": "5c1a4eb",
+      "after": "d23068c",
+      "shared": {
+        "filesTouched": 3,
+        "linesAdded": 31,
+        "linesDeleted": 0
+      },
+      "regenerated": [
+        "data/gallery.json"
+      ],
+      "perVariant": {
+        "csr": {
+          "filesTouched": 3,
+          "linesAdded": 31,
+          "linesDeleted": 0,
+          "ownFiles": 0,
+          "testsBroken": 1
+        },
+        "ssr": {
+          "filesTouched": 3,
+          "linesAdded": 31,
+          "linesDeleted": 0,
+          "ownFiles": 0,
+          "testsBroken": 1
+        },
+        "ssg": {
+          "filesTouched": 3,
+          "linesAdded": 31,
+          "linesDeleted": 0,
+          "ownFiles": 0,
+          "testsBroken": 1
+        },
+        "isr": {
+          "filesTouched": 3,
+          "linesAdded": 31,
+          "linesDeleted": 0,
+          "ownFiles": 0,
+          "testsBroken": 1
+        },
+        "islands": {
+          "filesTouched": 3,
+          "linesAdded": 31,
+          "linesDeleted": 0,
+          "ownFiles": 0,
+          "testsBroken": 1
+        }
+      },
+      "files": [
+        {
+          "file": "data/gallery.json",
+          "added": 1,
+          "deleted": 2311
+        },
+        {
+          "file": "packages/data/src/index.ts",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "file": "packages/ui/src/index.tsx",
+          "added": 17,
+          "deleted": 0
+        },
+        {
+          "file": "tests/unit/ui.test.tsx",
+          "added": 11,
+          "deleted": 0
+        }
+      ]
+    }
+  ]
+}
