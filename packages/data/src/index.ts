@@ -226,16 +226,12 @@ const toEntry = (s: ApiSubmission, n: number): Entry => ({
   updatedAt: s.updatedAt,
 });
 
-/** A source backed by the KataJam API. `init` is passed to every fetch (Next.js uses it for tags). */
-export function apiSource(
-  baseUrl: string,
-  opts: { fetch?: typeof fetch; init?: (path: string) => RequestInit } = {},
-): GallerySource {
+/** A source backed by the KataJam API. */
+export function apiSource(baseUrl: string, opts: { fetch?: typeof fetch } = {}): GallerySource {
   const client = createClient<paths>({
     baseUrl: baseUrl.replace(/\/$/, ''),
     ...(opts.fetch ? { fetch: opts.fetch } : {}),
   });
-  const extra = (path: string) => (opts.init ? opts.init(path) : {});
 
   async function allSubs(slug: string): Promise<ApiSubmission[]> {
     const out: ApiSubmission[] = [];
@@ -243,7 +239,6 @@ export function apiSource(
     for (let page = 0; page < 200; page++) {
       const { data, response } = await client.GET('/api/v1/jams/{slug}/submissions', {
         params: { path: { slug }, query: { limit: 100, ...(cursor ? { cursor } : {}) } },
-        ...extra(`jam:${slug}`),
       });
       if (response.status === 404) return [];
       if (!data) throw new Error(`submissions of ${slug}: HTTP ${String(response.status)}`);
@@ -262,7 +257,6 @@ export function apiSource(
       for (let page = 0; page < 50; page++) {
         const { data, response } = await client.GET('/api/v1/jams', {
           params: { query: { limit: 100, ...(cursor ? { cursor } : {}) } },
-          ...extra('jams'),
         });
         if (!data) throw new Error(`jams: HTTP ${String(response.status)}`);
         const p = data as unknown as { data: Jam[]; nextCursor: string | null };
@@ -275,7 +269,6 @@ export function apiSource(
     async jam(slug) {
       const { data, response } = await client.GET('/api/v1/jams/{slug}', {
         params: { path: { slug } },
-        ...extra(`jam:${slug}`),
       });
       if (response.status === 404) return null;
       if (!data) throw new Error(`jam ${slug}: HTTP ${String(response.status)}`);
@@ -292,7 +285,6 @@ export function apiSource(
       const subs = await allSubs(slug);
       const { data, response } = await client.GET('/api/v1/jams/{slug}/leaderboard', {
         params: { path: { slug } },
-        ...extra(`jam:${slug}`),
       });
       if (response.status === 404) return null;
       if (!data) return null;
