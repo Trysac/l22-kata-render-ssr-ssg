@@ -201,7 +201,10 @@ export function JamView({ jam, entries }: { jam: Jam; entries: readonly Entry[] 
         <dt>AI policy</dt>
         <dd>{jam.aiPolicy}</dd>
         <dt>Criteria</dt>
-        <dd>{jam.criteria.map((c) => `${c.name} ×${String(c.weight)}`).join(', ')}</dd>
+        <dd>
+          {jam.criteria.map((c) => `${c.name} ×${String(c.weight)}`).join(', ')}
+          {jam.aiUsageCriterion?.enabled ? ' (AI usage is rated only on entries that used AI)' : ''}
+        </dd>
       </dl>
       <p>
         <Link href={p.board(jam.slug)}>Ranking</Link> ·{' '}
@@ -253,6 +256,16 @@ export function EntryView({
             ? `AI used: ${entry.aiDeclaration.tools.join(', ') || 'tools not listed'}`
             : 'No AI used'}
         </dd>
+        {jam.aiUsageCriterion?.enabled ? (
+          <>
+            <dt>AI usage criterion</dt>
+            <dd>
+              {entry.aiDeclaration.used
+                ? `Rated (×${String(jam.aiUsageCriterion.weight)})`
+                : 'Not rated: no AI declared'}
+            </dd>
+          </>
+        ) : null}
         <dt>Version</dt>
         <dd>
           {String(entry.version)}
