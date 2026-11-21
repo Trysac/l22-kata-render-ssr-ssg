@@ -13,3 +13,10 @@
 {"schema":"devlog.v1","type":"ci","at":"2026-11-21T09:53:22-05:00","branch":"main","sha":"c054406","target":"eval","conclusion":"success","minutes":47.28,"failed_step":null,"tests_total":null,"tests_failed":null}
 {"schema":"devlog.v1","type":"ci","at":"2026-11-21T10:03:06-05:00","branch":"main","sha":"c054406","target":"ci","conclusion":"success","minutes":0.87,"failed_step":null,"tests_total":64,"tests_failed":0}
 {"schema":"devlog.v1","type":"ci","at":"2026-11-21T10:04:44-05:00","branch":"main","sha":"c054406","target":"ci","conclusion":"success","minutes":0.86,"failed_step":null,"tests_total":64,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T10:05:46-05:00","branch":"main","sha":"79fcf78","target":"ci","conclusion":"success","minutes":0.87,"failed_step":null,"tests_total":64,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T13:21:11-05:00","branch":"pin-l13-v1.0.0","sha":"79fcf78","target":"ci","conclusion":"success","minutes":1.14,"failed_step":null,"tests_total":64,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T13:27:09-05:00","branch":"pin-l13-v1.0.0","sha":"79fcf78","target":"e2e","conclusion":"success","minutes":5.96,"failed_step":null,"tests_total":120,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T13:44:19-05:00","branch":"pin-l13-v1.0.0","sha":"ae943b3","target":"ci","conclusion":"success","minutes":0.87,"failed_step":null,"tests_total":64,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T13:48:03-05:00","branch":"pin-l13-v1.0.0","sha":"ae943b3","target":"e2e","conclusion":"failure","minutes":3.72,"failed_step":"e2e","tests_total":120,"tests_failed":15}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T13:56:14-05:00","branch":"pin-l13-v1.0.0","sha":"ae943b3","target":"e2e","conclusion":"success","minutes":5.77,"failed_step":null,"tests_total":120,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-21T14:01:45-05:00","branch":"pin-l13-v1.0.0","sha":"f156758","target":"ci","conclusion":"success","minutes":0.87,"failed_step":null,"tests_total":64,"tests_failed":0}
