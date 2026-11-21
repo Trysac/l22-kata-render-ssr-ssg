@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1 — 2026-11-21
+
+UI/UX audit ([report](docs/reviews/ux-audit-2026-11-21.md)) and L13 on its release tag.
+
+- L13 pinned to `v1.0.0` (62d6838): `L13_COMMIT`, the vendored service worker and a re-dumped
+  `data/gallery.json` (one tie in one ranking now orders differently). Benchmarks not re-run.
+- 44 px targets for the header, skip link, entry actions, search fields and like button; the
+  method page no longer overflows on phones; ranking numbers right-aligned; readable timestamp on
+  the static method page. Visual baselines updated from SSG; all five variants still match.
+- README captures and Hub cover and gallery in `portfolio.yaml`.
+
 ## 1.0.0 — 2026-11-21
 
 - The KataJam public gallery five times on one data package, one UI package and one route list:

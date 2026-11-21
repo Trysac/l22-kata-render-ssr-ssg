@@ -1,6 +1,6 @@
 # KataJam rendering kata — state
 
-Last update: 2026-11-21 (E5: five variants, CS1 and CS4, reviews applied; benchmarks and v1.0.0 closing)
+Last update: 2026-11-21 (v1.0.1: UI/UX audit, L13 pinned to its v1.0.0 tag; private repository)
 Phase: E5 — benchmarks, README, release
 
 ## Waiting on Miguel

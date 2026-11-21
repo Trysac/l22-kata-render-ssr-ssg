@@ -5,10 +5,16 @@ La galería pública de KataJam (jams, entregas, rankings, búsqueda) construida
 las mismas pruebas, y medida: Web Vitals, SEO sin JavaScript, cuánto tarda un cambio de datos en
 verse, costo de servidor y tiempo de build con 110 y 10.000 páginas.
 
-[English](README.md) · Licencia MIT · Estado: v1.0.0, repositorio privado
+[English](README.md) · Licencia MIT · Estado: v1.0.1, repositorio privado
 
 Las cinco comparten `packages/data`, `packages/ui` y `packages/routes`; la prueba visual las obliga
 a coincidir (diferencia ≤ 1 %) y las mismas 24 pruebas pasan en cada una.
+
+![Ranking final de Winter Echoes Jam 2027, variante estática (SSG)](docs/img/preview.png)
+
+<img src="docs/img/entry-dark.png" alt="Página de una entrega, tema oscuro" width="49%"> <img src="docs/img/method-light.png" alt="Cómo se renderiza la variante SSG" width="49%">
+
+<img src="docs/img/home-mobile-light.png" alt="Inicio en el móvil, tema claro" width="24%"> <img src="docs/img/search-mobile-dark.png" alt="Búsqueda en el móvil, tema oscuro" width="24%">
 
 ## Resultados (laptop compartida; ver `evidence/`)
 

@@ -5,7 +5,7 @@ streaming, SSG, ISR and islands** — on the same data, the same React component
 tests, then measured: web vitals, SEO without JavaScript, how long a data change takes to show,
 server cost, and build time at 110 and 10,000 pages.
 
-[Español](README.es.md) · Licence MIT · Status: v1.0.0, private repository · Local gates:
+[Español](README.es.md) · Licence MIT · Status: v1.0.1, private repository · Local gates:
 `pnpm run ci` / `pnpm e2e` / `pnpm eval` (no GitHub Actions, no Docker)
 
 | Variant   | Framework                                | When the HTML is made                                          |
@@ -20,6 +20,12 @@ All five share `packages/data` (one API client and one snapshot reader), `packag
 design) and `packages/routes` (the URLs and SEO metadata). The visual test holds them to the same
 pixels (≤ 1 % difference), and the same 24 tests pass on each (12 flows, axe on five pages, HTML
 without JavaScript, six visual pages).
+
+![Final ranking of Winter Echoes Jam 2027, static (SSG) variant](docs/img/preview.png)
+
+<img src="docs/img/entry-dark.png" alt="Entry page, dark theme" width="49%"> <img src="docs/img/method-light.png" alt="How the SSG variant renders" width="49%">
+
+<img src="docs/img/home-mobile-light.png" alt="Home on a phone, light theme" width="24%"> <img src="docs/img/search-mobile-dark.png" alt="Search on a phone, dark theme" width="24%">
 
 ## Results
 
