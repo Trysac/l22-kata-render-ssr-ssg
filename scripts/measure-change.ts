@@ -3,7 +3,8 @@
  * between the tags csN-before and csN-after (each change was a branch merged with --no-ff).
  *
  *   own     files under the variant's app (islands builds apps/ssg/src, so apps/ssg counts for it)
- *   shared  packages/ (data, routes, ui, tokens), data/, e2e/, tests/: every variant depends on them
+ *   shared  packages/ (data, routes, ui, tokens), e2e/, tests/: every variant depends on them;
+ *           data/ (the snapshot) is listed as regenerated, its lines are generated, not code
  *
  * perVariant = own + shared (what a change of that variant touches); tests broken per variant come
  * from the commit trailer `Tests-Broken: ssg=0 islands=0 csr=0 ssr=0 isr=0`, written when the
@@ -21,7 +22,9 @@ const OWN: Record<V, string[]> = {
   isr: ['apps/isr/'],
   islands: ['apps/islands/', 'apps/ssg/'],
 };
-const SHARED = ['packages/', 'data/gallery.json', 'e2e/', 'tests/'];
+const SHARED = ['packages/', 'e2e/', 'tests/'];
+/** Generated data (the snapshot dump): reported as regenerated, its lines are not code. */
+const GENERATED = /^data\//;
 const IGNORED = /^(devlog|evidence|metrics|docs|coverage)\/|\.png$/;
 
 const git = (args: string[]) => {
@@ -40,6 +43,8 @@ const out = (['CS1', 'CS4'] as const).map((cs) => {
       return { file: f ?? '', added: Number(a), deleted: Number(d) };
     })
     .filter((r) => !IGNORED.test(r.file));
+  const regenerated = rows.filter((r) => GENERATED.test(r.file)).map((r) => r.file);
+  const code = rows.filter((r) => !GENERATED.test(r.file));
   const body = git(['log', '-1', '--format=%B', `${tag}-after`]);
   const trailer =
     body
@@ -53,7 +58,7 @@ const out = (['CS1', 'CS4'] as const).map((cs) => {
       .map((kv) => kv.split('='))
       .map(([k, v]) => [k, Number(v)]),
   ) as Partial<Record<V, number>>;
-  const shared = rows.filter((r) => SHARED.some((p) => r.file.startsWith(p)));
+  const shared = code.filter((r) => SHARED.some((p) => r.file.startsWith(p)));
   const sum = (xs: typeof rows) => ({
     filesTouched: xs.length,
     linesAdded: xs.reduce((n, r) => n + r.added, 0),
@@ -64,9 +69,10 @@ const out = (['CS1', 'CS4'] as const).map((cs) => {
     before: git(['rev-list', '-n', '1', `${tag}-before`]).slice(0, 7),
     after: git(['rev-list', '-n', '1', `${tag}-after`]).slice(0, 7),
     shared: sum(shared),
+    regenerated,
     perVariant: Object.fromEntries(
       VARIANTS.map((v) => {
-        const own = rows.filter((r) => OWN[v].some((p) => r.file.startsWith(p)));
+        const own = code.filter((r) => OWN[v].some((p) => r.file.startsWith(p)));
         return [
           v,
           { ...sum([...own, ...shared]), ownFiles: own.length, testsBroken: broken[v] ?? 0 },
