@@ -3,11 +3,12 @@ import Base from '../../layouts/Base.astro';
 import { MethodPage } from '../../lib/pages';
 import { gallery, variant } from '../../lib/data';
 import { meta } from '@gallery/routes';
+import { formatDateTime } from '@gallery/ui';
 
 const g = gallery();
 const details: [string, string][] = [
   ['When the HTML is made', 'Once, at build time, for every page (' + String(g.entries.length + g.jams.length * 2 + 4) + ' pages).'],
-  ['Data', `${g.source}, as of ${g.asOf}.`],
+  ['Data', `${g.source}, as of ${formatDateTime(g.asOf)}.`],
   ['JavaScript sent', variant === 'islands' ? 'React only for the like button (when visible) and the search page.' : 'None, except the search script on the search page.'],
   ['Freshness', 'A data change is visible after the next build and deploy.'],
   ['Search', 'A compact index built with the site, searched in the browser.'],
