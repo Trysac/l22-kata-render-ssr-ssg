@@ -1,6 +1,6 @@
 {
   "name": "l22-kata-render-ssr-ssg",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "The KataJam public gallery built five times (CSR, SSR with streaming, SSG, ISR, islands) on the same data, design and tests, measured.",
   "license": "MIT",

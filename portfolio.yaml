@@ -27,6 +27,13 @@ evidence:
   - { kind: lighthouse, source: evidence/lighthouse.json, date: '2026-11-21' }
   - { kind: eval, source: evidence/freshness.json, date: '2026-11-21' }
   - { kind: load, source: evidence/load.json, date: '2026-11-21' }
+media:
+  cover: docs/img/preview.png
+  gallery:
+    - docs/img/entry-dark.png
+    - docs/img/method-light.png
+    - docs/img/home-mobile-light.png
+    - docs/img/search-mobile-dark.png
 highlights: [rendering-strategies, web-vitals, technical-seo, isr]
 visibility: private
 draft: true
