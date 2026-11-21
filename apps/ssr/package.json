@@ -1,0 +1,24 @@
+{
+  "name": "@gallery/ssr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "react-router build"
+  },
+  "dependencies": {
+    "@gallery/data": "workspace:*",
+    "@gallery/routes": "workspace:*",
+    "@gallery/ui": "workspace:*",
+    "@react-router/node": "8.5.2",
+    "isbot": "5.2.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.2",
+    "openapi-fetch": "0.17.0"
+  },
+  "devDependencies": {
+    "@react-router/dev": "8.5.2",
+    "vite": "8.3.8"
+  }
+}
