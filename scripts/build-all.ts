@@ -22,8 +22,9 @@ import {
   readFileSync,
   writeFileSync,
 } from 'node:fs';
-import { join } from 'node:path';
+import { delimiter, join } from 'node:path';
 import { VARIANTS, type Variant } from '../packages/routes/src/index.ts';
+import { startL13 } from './l13-server.ts';
 
 const root = join(import.meta.dirname, '..');
 const dist = join(root, 'dist');
@@ -51,7 +52,14 @@ function step(name: string, cmd: string, cwd: string, env: Record<string, string
     shell: true,
     stdio: ['ignore', 'ignore', 'inherit'],
     cwd,
-    env: { ...process.env, ...env },
+    // Each app's own binaries first (astro, vite, react-router, next live in the app's .bin).
+    env: {
+      ...process.env,
+      PATH: [join(cwd, 'node_modules', '.bin'), process.env.PATH ?? process.env.Path ?? ''].join(
+        delimiter,
+      ),
+      ...env,
+    },
   });
   if (r.status !== 0) {
     console.error(`build-all: ${name} failed`);
@@ -98,7 +106,23 @@ if (only.includes('csr')) {
   );
 }
 if (only.includes('ssr')) step('ssr', 'react-router build', join(root, 'apps', 'ssr'));
-if (only.includes('isr')) step('isr', 'next build', join(root, 'apps', 'isr'));
+if (only.includes('isr')) {
+  // ISR prerenders from the API at build time: use KATAJAM_API, or start L13 for the build.
+  const api = process.env.KATAJAM_API ?? 'http://127.0.0.1:22201';
+  const reachable = await fetch(`${api}/api/v1/jams?limit=1`).then(
+    (r) => r.ok,
+    () => false,
+  );
+  const l13 = reachable ? null : await startL13(22201);
+  try {
+    step('isr', 'next build', join(root, 'apps', 'isr'), {
+      KATAJAM_API: l13?.url ?? api,
+      NEXT_TELEMETRY_DISABLED: '1',
+    });
+  } finally {
+    l13?.stop();
+  }
+}
 
 // The Pages site around the three static variants.
 const statics: Variant[] = ['csr', 'ssg', 'islands'];

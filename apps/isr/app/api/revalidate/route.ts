@@ -17,6 +17,8 @@ export async function POST(request: Request) {
   if (secret.length < 16 || !same(given, secret))
     return Response.json({ revalidated: false }, { status: 401 });
   const path = new URL(request.url).searchParams.get('path') ?? '';
+  // Anchored, bounded quantifiers on a short path: no backtracking risk.
+  // eslint-disable-next-line security/detect-unsafe-regex
   if (!/^\/(jams\/[a-z0-9][a-z0-9-]{2,63}\/(entries\/\d{1,5}\/|leaderboard\/)?)?$/.test(path))
     return Response.json({ revalidated: false, error: 'bad path' }, { status: 400 });
   revalidatePath(path);

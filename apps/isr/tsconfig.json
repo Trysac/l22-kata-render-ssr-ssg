@@ -4,8 +4,13 @@
     "jsx": "preserve",
     "allowJs": false,
     "incremental": false,
-    "plugins": [{ "name": "next" }]
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "noEmit": true
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+  "include": ["**/*.ts", "**/*.tsx", "../../types/env.d.ts"],
   "exclude": ["node_modules", ".next"]
 }

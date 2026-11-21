@@ -52,7 +52,7 @@ createServer((req, res) => {
     res.writeHead(302, { location: '/ssr/' }).end();
     return;
   }
-  void listener(req, res);
+  listener(req, res);
 }).listen(port, '127.0.0.1', () => {
   console.log(`ssr on http://127.0.0.1:${String(port)}/ssr/`);
 });

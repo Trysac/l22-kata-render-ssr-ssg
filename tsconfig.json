@@ -18,16 +18,15 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": [
-    "apps",
-    "remotes",
-    "packages",
-    "scripts",
-    "tools",
-    "tests",
-    "e2e",
-    "types",
-    "*.config.ts"
-  ],
-  "exclude": ["dist", "node_modules", "**/dist"]
+  "include": ["bench", "apps", "packages", "scripts", "tests", "e2e", "types", "*.config.ts"],
+  "exclude": [
+    "dist",
+    "dist-bench",
+    "node_modules",
+    "**/node_modules",
+    "apps/isr",
+    "**/build",
+    "**/.next",
+    "**/.react-router"
+  ]
 }

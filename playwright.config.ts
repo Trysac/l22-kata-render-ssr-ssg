@@ -23,7 +23,7 @@ export default defineConfig({
   use: { ...devices['Desktop Chrome'], locale: 'en-GB', timezoneId: 'UTC' },
   webServer: {
     command: 'node scripts/stack.ts',
-    url: `${BASES.isr}`,
+    url: BASES.isr,
     reuseExistingServer: true,
     timeout: 180_000,
   },

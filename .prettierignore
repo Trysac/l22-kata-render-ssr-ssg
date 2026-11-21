@@ -13,9 +13,15 @@ playwright-report
 .cache
 odd
 STATE.md
-packages/ds/src/tokens.css
+packages/ui/src/tokens.css
 packages/tokens/src/tokens.ts
-packages/api-client/src/schema.d.ts
+packages/data/src/schema.d.ts
 vendor
 *.svelte
 e2e/__screenshots__
+dist-bench
+**/build
+**/.next
+**/.react-router
+apps/isr/next-env.d.ts
+data

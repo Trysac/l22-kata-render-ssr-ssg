@@ -8,5 +8,7 @@ export default [
   route('jams/:slug/leaderboard/', 'routes/board.tsx'),
   route('search/', 'routes/search.tsx'),
   route('method/', 'routes/method.tsx'),
+  route('sitemap.xml', 'routes/sitemap.ts'),
+  route('robots.txt', 'routes/robots.ts'),
   route('*', 'routes/not-found.tsx'),
 ] satisfies RouteConfig;

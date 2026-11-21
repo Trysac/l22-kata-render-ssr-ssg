@@ -120,7 +120,7 @@ export const meta = {
   }),
   board: (jam: Jam): PageMeta => ({
     title: `Ranking of ${jam.title} — KataJam gallery`,
-    description: `Final or provisional ranking of the ${String(jam.title)} entries.`,
+    description: `Final or provisional ranking of the ${jam.title} entries.`,
     path: `/jams/${jam.slug}/leaderboard/`,
     jsonLd: null,
   }),

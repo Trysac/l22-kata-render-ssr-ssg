@@ -26,8 +26,8 @@ const config: NextConfig = {
   transpilePackages: ['@gallery/data', '@gallery/routes', '@gallery/ui'],
   // Laptop limit: at most two build workers (protocol §3.0).
   experimental: { cpus: 2 },
-  async headers() {
-    return [
+  headers() {
+    return Promise.resolve([
       {
         source: '/:path*',
         headers: [
@@ -36,7 +36,7 @@ const config: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         ],
       },
-    ];
+    ]);
   },
 };
 

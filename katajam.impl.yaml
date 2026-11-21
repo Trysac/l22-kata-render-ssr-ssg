@@ -1,0 +1,32 @@
+# Implementation manifest of the rendering kata (schema r2-impl.v1, vendored at
+# vendor/katajam-spec/impl/r2-impl.v1.schema.json, checked by scripts/validate-manifest.py).
+schema: r2-impl.v1
+id: l22-kata-render-ssr-ssg
+conformsTo: 1.x
+architecture: rendering
+consistency: strong
+stack:
+  language: TypeScript 6
+  runtime: Node.js 24 (SSR, ISR, builds); browsers (CSR, islands)
+  packageManager: pnpm 10
+  ui: React 19; Vite 8 + React Router 8 (CSR); React Router 8 framework mode (SSR); Astro 7 (SSG, islands); Next.js 16 (ISR)
+  http: L13 server (/api/v1) for CSR, SSR and ISR; static files for SSG and islands
+  testing: Vitest 5, Playwright 1.65 with axe, Lighthouse 13, autocannon
+# 4173 is the contract port of web katas; locally the variants serve on 127.0.0.1:22202-22204
+# (protocol port block 22200-22299).
+port: 4173
+commands:
+  up: pnpm build && pnpm stack
+  seed: node scripts/dump-gallery.ts
+  test: pnpm run ci && pnpm e2e
+  conformance: pnpm e2e
+  bench: pnpm eval
+changeScenarios:
+  CS1: { status: pending }
+  CS2: { status: pending }
+  CS3: { status: pending }
+  CS4: { status: pending }
+  CS5: { status: pending }
+notes: >-
+  CS1 and CS4 are the scenarios that reach the gallery (sheet §11); CS2, CS3 and CS5 have no
+  public-gallery surface.

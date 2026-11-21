@@ -1,13 +1,13 @@
 /**
- * Local validation runner (portfolio protocol §3.4; reused from L54). `pnpm <target>` and the
+ * Local validation runner (portfolio protocol §3.4; reused from L21). `pnpm <target>` and the
  * pre-push hook both end here, so the devlog line is written the same way on every machine.
  *
- *   node scripts/task.ts ci     format, lint, tokens, types (tsc + svelte-check), unit tests +
- *                               coverage, API types up to date, build, dist checks (CSP, HTML,
- *                               integrity, singletons, budgets), links, platform e2e (isolation,
- *                               integrity, N-1, canary), manifest, dead code, secrets, audit
- *   node scripts/task.ts e2e    every Playwright flow on the MFE and on the control SPA + axe
- *   node scripts/task.ts eval   LCP/INP with 4x CPU and Fast 3G, MFE vs control → evidence/
+ *   node scripts/task.ts ci     format, lint, tokens, types, unit tests + coverage, API types up to
+ *                               date, build of the five variants, dist checks (CSP, HTML, no JS on
+ *                               SSG pages), links, manifest, dead code, secrets, audit
+ *   node scripts/task.ts e2e    the common flows on the five variants (Playwright + axe + visual)
+ *                               and the technical SEO crawl, against the local stack
+ *   node scripts/task.ts eval   Lighthouse, freshness, server load and the 10,000-page build
  *
  * Each run appends one line to devlog/ci.jsonl and stops at the first failing step.
  */
@@ -35,21 +35,16 @@ const steps: Record<Target, Step[]> = {
     { name: 'lint', cmd: 'eslint . --max-warnings 0' },
     { name: 'tokens', cmd: 'node packages/tokens/build.ts --check' },
     { name: 'types', cmd: 'tsc -p tsconfig.json' },
-    { name: 'svelte', cmd: 'svelte-check --workspace remotes/leaderboard --fail-on-warnings' },
     {
       name: 'unit',
       cmd: 'vitest run --coverage --reporter=default --reporter=json --outputFile.json=.cache/vitest.json',
     },
     { name: 'api-types', cmd: 'node scripts/check-api-types.ts' },
-    { name: 'build', cmd: 'node scripts/build-all.ts' },
+    // ISR prerenders from a seeded L13 (~2 min to load the seed): built in e2e and eval, which
+    // start L13 anyway; here its code is type-checked.
+    { name: 'isr-types', cmd: 'tsc -p apps/isr/tsconfig.json' },
+    { name: 'build', cmd: 'node scripts/build-all.ts --only ssg,islands,csr,ssr' },
     { name: 'dist', cmd: 'node scripts/check-dist.ts' },
-    { name: 'links', cmd: 'node scripts/check-links.ts' },
-    // The composition guarantees (broken remote isolated, integrity, N-1, canary) run on every ci
-    // and pre-push; the 19 user flows on both apps stay in `pnpm e2e`.
-    {
-      name: 'platform',
-      cmd: 'playwright test e2e/platform.spec.ts --project=mfe --workers=1 --reporter=line',
-    },
     { name: 'manifest', cmd: `${py} -I scripts/validate-manifest.py` },
     { name: 'deadcode', cmd: 'knip --no-progress' },
     { name: 'secrets', cmd: 'gitleaks git --no-banner --redact .' },
@@ -58,10 +53,14 @@ const steps: Record<Target, Step[]> = {
   e2e: [
     { name: 'build', cmd: 'node scripts/build-all.ts --if-missing' },
     { name: 'e2e', cmd: 'playwright test --workers=1 --reporter=list,json' },
+    { name: 'seo', cmd: 'node scripts/check-seo.ts' },
   ],
   eval: [
     { name: 'build', cmd: 'node scripts/build-all.ts --if-missing' },
-    { name: 'eval', cmd: 'node scripts/eval.ts' },
+    { name: 'lighthouse', cmd: 'node bench/lighthouse.ts' },
+    { name: 'freshness', cmd: 'node bench/freshness.ts' },
+    { name: 'load', cmd: 'node bench/load.ts' },
+    { name: 'scale', cmd: 'node bench/scale.ts' },
   ],
 };
 

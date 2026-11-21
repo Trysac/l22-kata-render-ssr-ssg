@@ -1,0 +1,78 @@
+{
+  "schema": "l22-seo.v1",
+  "expectedPages": 109,
+  "results": {
+    "ssg": {
+      "pagesChecked": 109,
+      "indexableWithoutJs": 109,
+      "duplicateTitles": 0,
+      "duplicateDescriptions": 0,
+      "missingCanonical": 0,
+      "wrongCanonical": 0,
+      "missingOpenGraph": 0,
+      "invalidJsonLd": 0,
+      "jsonLdBlocks": 105,
+      "sitemapMissing": 0,
+      "brokenLinks": 0,
+      "problems": []
+    },
+    "islands": {
+      "pagesChecked": 109,
+      "indexableWithoutJs": 109,
+      "duplicateTitles": 0,
+      "duplicateDescriptions": 0,
+      "missingCanonical": 0,
+      "wrongCanonical": 0,
+      "missingOpenGraph": 0,
+      "invalidJsonLd": 0,
+      "jsonLdBlocks": 105,
+      "sitemapMissing": 0,
+      "brokenLinks": 0,
+      "problems": []
+    },
+    "ssr": {
+      "pagesChecked": 109,
+      "indexableWithoutJs": 109,
+      "duplicateTitles": 0,
+      "duplicateDescriptions": 0,
+      "missingCanonical": 0,
+      "wrongCanonical": 0,
+      "missingOpenGraph": 0,
+      "invalidJsonLd": 0,
+      "jsonLdBlocks": 105,
+      "sitemapMissing": 0,
+      "brokenLinks": 0,
+      "problems": []
+    },
+    "isr": {
+      "pagesChecked": 109,
+      "indexableWithoutJs": 109,
+      "duplicateTitles": 0,
+      "duplicateDescriptions": 0,
+      "missingCanonical": 0,
+      "wrongCanonical": 0,
+      "missingOpenGraph": 0,
+      "invalidJsonLd": 0,
+      "jsonLdBlocks": 105,
+      "sitemapMissing": 0,
+      "brokenLinks": 0,
+      "problems": []
+    },
+    "csr": {
+      "pagesChecked": 1,
+      "indexableWithoutJs": 0,
+      "duplicateTitles": 0,
+      "duplicateDescriptions": 0,
+      "missingCanonical": 1,
+      "wrongCanonical": 0,
+      "missingOpenGraph": 1,
+      "invalidJsonLd": 0,
+      "jsonLdBlocks": 0,
+      "sitemapMissing": 109,
+      "brokenLinks": 0,
+      "problems": [
+        "client-rendered: the HTML is an empty shell; title and content appear only with JavaScript"
+      ]
+    }
+  }
+}

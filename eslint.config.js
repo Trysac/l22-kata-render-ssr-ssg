@@ -18,7 +18,14 @@ export default tseslint.config(
       '.cache/**',
       '.claude/**',
       'vendor/**',
-      'packages/api-client/src/schema.d.ts',
+      'dist-bench/**',
+      '**/build/**',
+      '**/.next/**',
+      '**/.react-router/**',
+      '**/.astro/**',
+      'apps/isr/next-env.d.ts',
+      'data/**',
+      'packages/data/src/schema.d.ts',
       'packages/tokens/src/tokens.ts',
     ],
   },
@@ -59,6 +66,11 @@ export default tseslint.config(
       '@typescript-eslint/unbound-method': 'off',
       '@typescript-eslint/no-unnecessary-type-parameters': 'off',
     },
+  },
+  {
+    // React Router signals 404s by throwing a Response from loaders.
+    files: ['apps/ssr/app/**/*.tsx'],
+    rules: { '@typescript-eslint/only-throw-error': 'off' },
   },
   { files: ['**/*.js', '**/*.mjs'], ...tseslint.configs.disableTypeChecked },
 );

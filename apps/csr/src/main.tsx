@@ -46,10 +46,10 @@ const BASE = import.meta.env.BASE_URL; // '/csr/'
  * worker, with its reduced demo seed: the full seed takes ~50 s to load in a browser, devlog E006);
  * 'http' for tests and measurements (L13's server behind a same-origin proxy, like SSR and ISR).
  */
-const MODE = (import.meta.env.VITE_CSR_API as string | undefined) === 'http' ? 'http' : 'sw';
+const MODE = import.meta.env.VITE_CSR_API === 'http' ? 'http' : 'sw';
 const AS_OF = '2027-03-20T12:00:00Z';
 /** The site's public origin (canonical and share URLs), the same in every variant. */
-const SITE = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://render.example.com';
+const SITE = import.meta.env.VITE_SITE_URL ?? 'https://render.example.com';
 const api = apiSource(`${location.origin}${BASE.replace(/\/$/, '')}`);
 
 /** Router links: the gallery's hrefs carry the base, React Router wants paths without it. */
@@ -229,7 +229,10 @@ const makeRouter = () =>
               {
                 path: '*',
                 element: <NotFoundView />,
-                loader: () => setHead(meta.notFound()) ?? null,
+                loader: () => {
+                  setHead(meta.notFound());
+                  return null;
+                },
               },
             ],
           },
@@ -248,12 +251,14 @@ async function startCore(): Promise<void> {
   const sw = navigator.serviceWorker;
   // Listen before registering: the claim can land between `ready` and a later listener, and a
   // missed controllerchange would cost the 4 s fallback reload on every cold visit (devlog E005).
-  let claimed = sw.controller !== null;
+  const state = { claimed: sw.controller !== null };
+  // A function, not a narrowed variable: both values change while we await.
+  const controlled = () => state.claimed || sw.controller !== null;
   const claim = new Promise<void>((resolve) => {
     sw.addEventListener(
       'controllerchange',
       () => {
-        claimed = true;
+        state.claimed = true;
         resolve();
       },
       { once: true },
@@ -261,10 +266,10 @@ async function startCore(): Promise<void> {
   });
   await sw.register(`${BASE}sw.js`, { scope: BASE, updateViaCache: 'none' });
   await sw.ready;
-  if (!claimed && !sw.controller) {
+  if (!controlled()) {
     // After a hard reload an active worker never claims the page: reload once (L21 devlog E017).
     await Promise.race([claim, new Promise((r) => setTimeout(r, 4000))]);
-    if (!claimed && !sw.controller) {
+    if (!controlled()) {
       if (sessionStorage.getItem(RELOADED) === '1')
         throw new Error('the demo backend could not take control of this page; reload it');
       sessionStorage.setItem(RELOADED, '1');

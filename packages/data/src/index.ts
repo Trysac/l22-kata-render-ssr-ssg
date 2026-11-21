@@ -272,7 +272,7 @@ export function apiSource(baseUrl: string, opts: { fetch?: typeof fetch } = {}):
       });
       if (response.status === 404) return null;
       if (!data) throw new Error(`jam ${slug}: HTTP ${String(response.status)}`);
-      return toJam(data as unknown as Jam);
+      return toJam(data);
     },
     async entries(slug) {
       return (await allSubs(slug)).map((s, i) => toEntry(s, i + 1));

@@ -14,14 +14,18 @@ const meta = JSON.parse(
     '{}',
 ) as { finalClock: string };
 
-const l13 = await startL13(22201);
+// KATAJAM_API reads an API that is already running (the freshness benchmark changes data there);
+// otherwise a fresh L13 is started and seeded.
+const l13 = process.env.KATAJAM_API ? null : await startL13(22201);
 try {
-  const g = await collect(apiSource(l13.url), meta.finalClock, 'katajam-seed-v1 via L13 00e684a');
+  const url = process.env.KATAJAM_API ?? l13?.url ?? '';
+  const g = await collect(apiSource(url), meta.finalClock, 'katajam-seed-v1 via L13 00e684a');
   mkdirSync('data', { recursive: true });
-  writeFileSync('data/gallery.json', JSON.stringify(g) + '\n');
+  const out = process.env.GALLERY_OUT ?? 'data/gallery.json';
+  writeFileSync(out, JSON.stringify(g) + '\n');
   console.log(
-    `dump: ${String(g.jams.length)} jams, ${String(g.entries.length)} entries, ${String(g.boards.length)} boards → data/gallery.json`,
+    `dump: ${String(g.jams.length)} jams, ${String(g.entries.length)} entries, ${String(g.boards.length)} boards → ${out}`,
   );
 } finally {
-  l13.stop();
+  l13?.stop();
 }

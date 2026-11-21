@@ -1,0 +1,61 @@
+# Manifest for the Portfolio Hub (doc 06). Figures from evidence/ (lighthouse, freshness, load,
+# scale, seo) and metrics/kata-metrics.*.json.
+schemaVersion: 1
+id: l22-kata-render-ssr-ssg
+title: KataJam gallery in five rendering strategies, measured
+tagline: CSR, SSR, SSG, ISR and islands on the same gallery
+type: experiment # a kata: the same site built five ways and measured
+domains: [frontend, performance, seo, architecture]
+status: beta # production-ready after deploy (docs/handoff/miguel-checklist.md)
+featured: false
+period: { start: '2026-11', end: '2026-11' }
+role: Architect and sole engineer
+stack: [react, astro, nextjs, react-router, vite, typescript, playwright, lighthouse]
+links:
+  demo: null # set after the first deploy
+  video: null
+  caseStudy: hub
+problem: >-
+  Teams pick a rendering strategy by fashion. Assumption: the same gallery built five ways, with
+  the same data, design and tests, shows what each strategy wins and loses.
+outcomes:
+  - One gallery as CSR, streaming SSR, SSG, ISR and islands, pixel-identical across all five.
+  - The same 12 flows, accessibility and SEO checks pass on every variant.
+  - Web vitals, data freshness, server cost and a 10,000-page build measured side by side.
+  - A decision matrix built from the numbers, with when not to use each strategy.
+evidence:
+  - { kind: lighthouse, source: evidence/lighthouse.json, date: '2026-11-21' }
+  - { kind: eval, source: evidence/freshness.json, date: '2026-11-21' }
+  - { kind: load, source: evidence/load.json, date: '2026-11-21' }
+highlights: [rendering-strategies, web-vitals, technical-seo, isr]
+visibility: private
+draft: true
+commercial:
+  name: KataJam rendering kata
+  nameValidated: false
+  elevatorPitch: >-
+    Companies redoing their site can see one real gallery built five ways and choose a rendering
+    strategy from measured speed, SEO, freshness and running cost instead of opinions.
+  proofs:
+    - The same Playwright flows and visual baselines pass on all five variants (e2e/)
+    - The SEO crawl reads every page without JavaScript (scripts/check-seo.ts)
+  audience: Senior frontend and full-stack recruiters; small companies and agencies redoing their web
+  differentiator: A real site with content and interactions, and the freshness of data measured
+  hook: Which rendering strategy for your site? One gallery, five builds, the numbers.
+  keywords: [ssr, ssg, isr, islands-architecture, core-web-vitals]
+mesh:
+  provides:
+    - { kind: file, name: katajam-gallery.v1, schema: packages/data/src/index.ts }
+  consumes:
+    - { kind: api, name: katajam-api.v1, from: r2-katajam-spec }
+    - { kind: file, name: l13-browser-core, from: l13-kata-hexagonal-ddd }
+  keys: [jam_slug]
+  resources: []
+  tech: auto
+  related:
+    - {
+        project: l13-kata-hexagonal-ddd,
+        type: complements,
+        note: Its server is the API of the dynamic variants,
+      }
+    - { project: l21-kata-micro-frontends, type: complements, note: Twin kata on the same contract }
