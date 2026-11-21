@@ -17,10 +17,59 @@ export function prng(seed: number): () => number {
   };
 }
 
-const ADJ = ['Tiny', 'Quiet', 'Neon', 'Lunar', 'Velvet', 'Rusty', 'Pixel', 'Cosmic', 'Paper', 'Wild', 'Brave', 'Byte'];
-const NOUN = ['Herons', 'Otters', 'Koi', 'Hares', 'Owls', 'Foxes', 'Moths', 'Crows', 'Wolves', 'Newts', 'Lynxes'];
-const WORDS = ['lantern', 'echo', 'garden', 'orbit', 'harbor', 'thread', 'signal', 'meadow', 'engine', 'ember', 'mirror', 'tide', 'atlas', 'river', 'clock', 'voyage'];
-const THEMES = ['Small but alive', 'Made by hand', 'Echoes', 'Hidden doors', 'One button', 'Out of time'];
+const ADJ = [
+  'Tiny',
+  'Quiet',
+  'Neon',
+  'Lunar',
+  'Velvet',
+  'Rusty',
+  'Pixel',
+  'Cosmic',
+  'Paper',
+  'Wild',
+  'Brave',
+  'Byte',
+];
+const NOUN = [
+  'Herons',
+  'Otters',
+  'Koi',
+  'Hares',
+  'Owls',
+  'Foxes',
+  'Moths',
+  'Crows',
+  'Wolves',
+  'Newts',
+  'Lynxes',
+];
+const WORDS = [
+  'lantern',
+  'echo',
+  'garden',
+  'orbit',
+  'harbor',
+  'thread',
+  'signal',
+  'meadow',
+  'engine',
+  'ember',
+  'mirror',
+  'tide',
+  'atlas',
+  'river',
+  'clock',
+  'voyage',
+];
+const THEMES = [
+  'Small but alive',
+  'Made by hand',
+  'Echoes',
+  'Hidden doors',
+  'One button',
+  'Out of time',
+];
 
 function cover(rand: () => number): string {
   const h = Math.floor(rand() * 360);
@@ -28,13 +77,20 @@ function cover(rand: () => number): string {
   for (let y = 0; y < 5; y++)
     for (let x = 0; x < 3; x++)
       if (rand() < 0.5) {
-        cells.push(`<rect x="${String(20 + x * 32)}" y="${String(20 + y * 32)}" width="32" height="32"/>`);
-        if (x < 2) cells.push(`<rect x="${String(148 - x * 32)}" y="${String(20 + y * 32)}" width="32" height="32"/>`);
+        cells.push(
+          `<rect x="${String(20 + x * 32)}" y="${String(20 + y * 32)}" width="32" height="32"/>`,
+        );
+        if (x < 2)
+          cells.push(
+            `<rect x="${String(148 - x * 32)}" y="${String(20 + y * 32)}" width="32" height="32"/>`,
+          );
       }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img"><rect width="200" height="200" fill="hsl(${String(h)} 55% 22%)"/><g fill="hsl(${String((h + 50) % 360)} 70% 62%)">${cells.join('')}</g></svg>`;
 }
 
-export function scaleGallery(opts: { jams?: number; perJam?: number; seed?: number } = {}): Gallery {
+export function scaleGallery(
+  opts: { jams?: number; perJam?: number; seed?: number } = {},
+): Gallery {
   const nJams = opts.jams ?? 500;
   const perJam = opts.perJam ?? 20;
   const rand = prng(opts.seed ?? 2027);
@@ -64,7 +120,13 @@ export function scaleGallery(opts: { jams?: number; perJam?: number; seed?: numb
       },
       createdAt: `2026-${month}-${day}T00:00:00Z`,
     });
-    const rows: { n: number; title: string; teamName: string; score: number; ratingsCount: number }[] = [];
+    const rows: {
+      n: number;
+      title: string;
+      teamName: string;
+      score: number;
+      ratingsCount: number;
+    }[] = [];
     for (let i = 0; i < perJam; i++) {
       const title = `${pick(WORDS)} ${pick(WORDS)}`.replace(/^./, (c) => c.toUpperCase());
       const teamName = `${pick(ADJ)} ${pick(NOUN)}`;
@@ -83,7 +145,13 @@ export function scaleGallery(opts: { jams?: number; perJam?: number; seed?: numb
         version: 1,
         updatedAt: `2026-${month}-${day}T12:00:00Z`,
       });
-      rows.push({ n: i + 1, title, teamName, score: Math.round(rand() * 400 + 100) / 100, ratingsCount: 3 + Math.floor(rand() * 20) });
+      rows.push({
+        n: i + 1,
+        title,
+        teamName,
+        score: Math.round(rand() * 400 + 100) / 100,
+        ratingsCount: 3 + Math.floor(rand() * 20),
+      });
     }
     rows.sort((a, b) => b.score - a.score);
     boards.push({

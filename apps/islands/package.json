@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "build": "astro build --config astro.config.ts", "dev": "astro dev" },
+  "scripts": {
+    "build": "astro build --config astro.config.ts",
+    "dev": "astro dev"
+  },
   "dependencies": {
     "@astrojs/react": "7.1.9",
     "@gallery/data": "workspace:*",

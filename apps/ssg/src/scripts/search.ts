@@ -26,11 +26,16 @@ export function renderStaticSearch(): void {
   }
   status.textContent = 'Loading the index…';
   const titles = new Map(
-    [...(form?.querySelectorAll<HTMLOptionElement>('select[name="jam"] option') ?? [])].map((o) => [o.value, o.textContent]),
+    [...(form?.querySelectorAll<HTMLOptionElement>('select[name="jam"] option') ?? [])].map((o) => [
+      o.value,
+      o.textContent,
+    ]),
   );
   const p = paths(base);
   fetch(indexUrl)
-    .then((r) => (r.ok ? (r.json() as Promise<SearchIndexRow[]>) : Promise.reject(new Error(String(r.status)))))
+    .then((r) =>
+      r.ok ? (r.json() as Promise<SearchIndexRow[]>) : Promise.reject(new Error(String(r.status))),
+    )
     .then((rows) => {
       const results = search(fromIndex(rows), query);
       status.textContent = `${String(results.length)} entries found.`;

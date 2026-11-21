@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts", "./scale": "./src/scale.ts" },
-  "dependencies": { "openapi-fetch": "0.17.0" }
+  "exports": {
+    ".": "./src/index.ts",
+    "./scale": "./src/scale.ts"
+  },
+  "dependencies": {
+    "openapi-fetch": "0.17.0"
+  }
 }

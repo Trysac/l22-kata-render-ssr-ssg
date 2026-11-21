@@ -54,3 +54,6 @@ next-env.d.ts
 
 # Generated scale data (not versioned, sheet §4)
 data/scale/
+
+# Test and benchmark build of the CSR variant (API over HTTP)
+dist-bench/

@@ -8,11 +8,20 @@ import type { Entry, Gallery, Jam, SearchQuery } from '@gallery/data';
 export type Variant = 'csr' | 'ssr' | 'ssg' | 'isr' | 'islands';
 
 export const VARIANTS: Record<Variant, { strategy: string; framework: string }> = {
-  csr: { strategy: 'Client-side rendering (SPA)', framework: 'Vite 8 + React Router 8 (library mode)' },
-  ssr: { strategy: 'Server-side rendering with streaming', framework: 'React Router 8 (framework mode) on Node 24' },
+  csr: {
+    strategy: 'Client-side rendering (SPA)',
+    framework: 'Vite 8 + React Router 8 (library mode)',
+  },
+  ssr: {
+    strategy: 'Server-side rendering with streaming',
+    framework: 'React Router 8 (framework mode) on Node 24',
+  },
   ssg: { strategy: 'Static site generation', framework: 'Astro 7, no client JavaScript' },
   isr: { strategy: 'Incremental static regeneration', framework: 'Next.js 16 App Router' },
-  islands: { strategy: 'Static pages with interactive islands', framework: 'Astro 7 + React islands' },
+  islands: {
+    strategy: 'Static pages with interactive islands',
+    framework: 'Astro 7 + React islands',
+  },
 };
 
 const join = (base: string, path: string) => `${base.replace(/\/$/, '')}${path}`;
@@ -82,9 +91,18 @@ export const meta = {
   }),
   jam: (jam: Jam, count: number): PageMeta => ({
     title: `${jam.title} — KataJam gallery`,
-    description: clip(`${jam.title}: ${String(count)} entries. Theme: ${jam.theme ?? 'revealed when the jam starts'}.`),
+    description: clip(
+      `${jam.title}: ${String(count)} entries. Theme: ${jam.theme ?? 'revealed when the jam starts'}.`,
+    ),
     path: `/jams/${jam.slug}/`,
-    jsonLd: { '@context': 'https://schema.org', '@type': 'Event', name: jam.title, startDate: jam.schedule.startsAt, endDate: jam.schedule.judgingEndsAt, eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode' },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: jam.title,
+      startDate: jam.schedule.startsAt,
+      endDate: jam.schedule.judgingEndsAt,
+      eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+    },
   }),
   entry: (jam: Jam, e: Entry): PageMeta => ({
     title: `${e.title} by ${e.teamName} — ${jam.title}`,
@@ -129,5 +147,8 @@ export const meta = {
 
 /** JSON for a `<script type="application/ld+json">`, safe to inline (no `</script>` breakout). */
 export function jsonLdText(data: Record<string, unknown>): string {
-  return JSON.stringify(data).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
 }

@@ -21,7 +21,11 @@ import { paths, VARIANTS, type Paths, type Variant } from '@gallery/routes';
 
 // ------------------------------------------------------------------ context
 
-export type LinkComponent = (props: { href: string; className?: string; children: ReactNode }) => ReactNode;
+export type LinkComponent = (props: {
+  href: string;
+  className?: string;
+  children: ReactNode;
+}) => ReactNode;
 
 const PlainLink: LinkComponent = ({ href, className, children }) => (
   <a href={href} className={className}>
@@ -72,21 +76,18 @@ const PHASE: Record<Jam['phase'], string> = {
 export const phaseLabel = (p: Jam['phase']) => PHASE[p];
 
 /** A cover as an image: the SVG never becomes part of the page's DOM, so it cannot run anything. */
-export const coverSrc = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+export const coverSrc = (svg: string) =>
+  `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 
 export function formatDate(iso: string): string {
-  return new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(iso));
+  return new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(
+    new Date(iso),
+  );
 }
 
 // ------------------------------------------------------------------ layout
 
-export function Layout({
-  generatedAt,
-  children,
-}: {
-  generatedAt: string;
-  children: ReactNode;
-}) {
+export function Layout({ generatedAt, children }: { generatedAt: string; children: ReactNode }) {
   const { variant, paths: p, Link } = useGallery();
   return (
     <div className="g-page">
@@ -119,8 +120,9 @@ export function Layout({
       <footer className="g-footer">
         <div className="g-container">
           <p>
-            Variant <strong>{variant}</strong>: {VARIANTS[variant].strategy} ({VARIANTS[variant].framework}).
-            Data as of {formatDate(generatedAt)}. <Link href={p.method()}>How this page was made</Link>.
+            Variant <strong>{variant}</strong>: {VARIANTS[variant].strategy} (
+            {VARIANTS[variant].framework}). Data as of {formatDate(generatedAt)}.{' '}
+            <Link href={p.method()}>How this page was made</Link>.
           </p>
         </div>
       </footer>
@@ -468,7 +470,11 @@ export function SearchApp({
   );
   useEffect(() => {
     fetch(indexUrl)
-      .then((r) => (r.ok ? (r.json() as Promise<SearchIndexRow[]>) : Promise.reject(new Error(String(r.status)))))
+      .then((r) =>
+        r.ok
+          ? (r.json() as Promise<SearchIndexRow[]>)
+          : Promise.reject(new Error(String(r.status))),
+      )
       .then((rows) => {
         setEntries(fromIndex(rows));
       })
@@ -483,9 +489,12 @@ export function SearchApp({
         query={query}
         jams={jams}
         results={entries && active ? search(entries, query) : null}
-        {...(error ? { status: error } : entries ? {} : { status: active ? 'Loading the index…' : '' })}
+        {...(error
+          ? { status: error }
+          : entries
+            ? {}
+            : { status: active ? 'Loading the index…' : '' })}
       />
     </GalleryProvider>
   );
 }
-

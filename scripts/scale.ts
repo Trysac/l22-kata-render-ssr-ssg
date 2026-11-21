@@ -8,4 +8,6 @@ import { scaleGallery } from '../packages/data/src/scale.ts';
 const g = scaleGallery();
 mkdirSync('data/scale', { recursive: true });
 writeFileSync('data/scale/gallery.json', JSON.stringify(g) + '\n');
-console.log(`scale: ${String(g.jams.length)} jams, ${String(g.entries.length)} entries → data/scale/gallery.json`);
+console.log(
+  `scale: ${String(g.jams.length)} jams, ${String(g.entries.length)} entries → data/scale/gallery.json`,
+);
