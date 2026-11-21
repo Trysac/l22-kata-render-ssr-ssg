@@ -1,0 +1,35 @@
+{
+  "schema": "l22-freshness.v1",
+  "measuredAt": "2026-11-21T13:12:26.303Z",
+  "path": "/jams/handmade-spring-2027/entries/1/",
+  "results": {
+    "ssr": {
+      "seconds": 0.1,
+      "how": "next request"
+    },
+    "csr": {
+      "seconds": 0.5,
+      "how": "next page view"
+    },
+    "isr": {
+      "seconds": 59.5,
+      "how": "revalidate = 60 s, polled every second (stale-while-revalidate)"
+    },
+    "isr-on-demand": {
+      "seconds": 0.1,
+      "how": "POST /isr/api/revalidate after the change"
+    },
+    "ssg": {
+      "seconds": 4.4,
+      "dumpSeconds": 0.5,
+      "buildSeconds": 3.9,
+      "how": "dump the API + rebuild; the deploy upload comes on top"
+    },
+    "islands": {
+      "seconds": 5.1,
+      "dumpSeconds": 0.5,
+      "buildSeconds": 4.6,
+      "how": "dump the API + rebuild; the deploy upload comes on top"
+    }
+  }
+}

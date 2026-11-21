@@ -109,7 +109,8 @@ if (only.includes('ssr')) step('ssr', 'react-router build', join(root, 'apps', '
 if (only.includes('isr')) {
   // ISR prerenders from the API at build time: use KATAJAM_API, or start L13 for the build.
   const api = process.env.KATAJAM_API ?? 'http://127.0.0.1:22201';
-  const reachable = await fetch(`${api}/api/v1/jams?limit=1`).then(
+  // GALLERY (scale benchmark) builds from a snapshot: no API needed.
+  const reachable = Boolean(process.env.GALLERY) || await fetch(`${api}/api/v1/jams?limit=1`).then(
     (r) => r.ok,
     () => false,
   );

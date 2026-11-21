@@ -46,6 +46,15 @@ try {
   });
   // Warm every page first, so the measurement starts from cached, old content.
   for (const base of Object.values(VARIANT_URLS)) await fetch(`${base}${path}`).catch(() => null);
+  // ISR: a stale page regenerates in the background on that request, reading the API then. Wait
+  // until the cache holds a freshly regenerated copy (HIT), so the change lands after it.
+  for (let i = 0; i < 30; i++) {
+    const r = await fetch(`${VARIANT_URLS.isr}${path}`);
+    await r.text();
+    if (r.headers.get('x-nextjs-cache') === 'HIT') break;
+    await sleep(1000);
+  }
+  await sleep(1500);
   const newTitle = `Renamed ${String(Date.now())}`;
   const put = await fetch(`${API}/api/v1/jams/${SLUG}/teams/${sub.teamId}/submission`, {
     method: 'PUT',

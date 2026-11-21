@@ -1,0 +1,5 @@
+schema: mirador.v1
+code: 'L22'
+name: KataJam rendering kata
+phase: E4
+phase_goal: 'Benchmarks, change scenarios, docs, reviews, release v1.0.0'
