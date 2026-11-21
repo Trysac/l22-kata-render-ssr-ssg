@@ -102,8 +102,9 @@ What the numbers say:
 ## Run it
 
 Needs Node 24 (pnpm downloads it), pnpm 10, and a sibling checkout of
-[l13-kata-hexagonal-ddd](https://github.com/Trysac/l13-kata-hexagonal-ddd) at 00e684a (its server
-is the API of CSR's tests, SSR and ISR).
+[l13-kata-hexagonal-ddd](https://github.com/Trysac/l13-kata-hexagonal-ddd) at tag `v1.0.0` (its
+server is the API of CSR's tests, SSR and ISR; the benchmarks were measured at 00e684a, just
+before that tag).
 
 ```sh
 corepack pnpm install

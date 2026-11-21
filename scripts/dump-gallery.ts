@@ -19,7 +19,7 @@ const meta = JSON.parse(
 const l13 = process.env.KATAJAM_API ? null : await startL13(22201);
 try {
   const url = process.env.KATAJAM_API ?? l13?.url ?? '';
-  const g = await collect(apiSource(url), meta.finalClock, 'katajam-seed-v1 via L13 00e684a');
+  const g = await collect(apiSource(url), meta.finalClock, 'katajam-seed-v1 via L13 v1.0.0');
   mkdirSync('data', { recursive: true });
   const out = process.env.GALLERY_OUT ?? 'data/gallery.json';
   writeFileSync(out, JSON.stringify(g) + '\n');

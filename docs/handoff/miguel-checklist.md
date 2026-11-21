@@ -14,8 +14,10 @@ Everything below needs Miguel's accounts or decisions. The factory left exact co
    For publication-grade numbers: `LH_RUNS=5 pnpm eval` on a quiet machine.
 4. **Repository visibility**: private by your rule; `portfolio.yaml` has `visibility: private` and
    `draft: true`.
-5. **L13 release tag**: SSR, ISR and the test build of CSR use L13's server from a sibling checkout
-   at 00e684a; when L13 tags a release, pin `L13_COMMIT` in `scripts/l13-server.ts` to it.
+5. **L13 release tag**: done in v1.0.1: the server checkout and the vendored browser core are
+   pinned to L13 `v1.0.0` (62d6838). The benchmarks in `evidence/` were measured at 00e684a and not
+   re-run at the tag (`pnpm eval` takes ~50 min); L13's review fixes include its HTTP chassis, so
+   SSR and ISR server figures may move slightly. Re-run `pnpm eval` before quoting them.
 6. **Video and Resonar** (sheet §10): a short clip of the five variants side by side and of the
    freshness test; the post "One gallery, five rendering strategies, 10,000 pages: the numbers".
 7. **English review** of the README and the method pages.

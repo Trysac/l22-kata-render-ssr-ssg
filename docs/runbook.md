@@ -30,7 +30,7 @@ curl -X POST -H "x-revalidate-secret: $SECRET" "http://127.0.0.1:22204/isr/api/r
 
 ## Update L13 or the contract
 
-L13: the SSR/ISR API runs from a sibling checkout (`L13_DIR`), pinned to commit 00e684a
+L13: the SSR/ISR API runs from a sibling checkout (`L13_DIR`), pinned to tag `v1.0.0` (62d6838)
 (`scripts/l13-server.ts` warns on another commit); the CSR demo core is vendored with SHA-256 in
 `vendor/l13-browser-core/PROVENANCE.json`. Contract: copy the spec release into
 `vendor/katajam-spec/`, run `pnpm api:types`, fix type errors, `pnpm run ci`.

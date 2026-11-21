@@ -13,7 +13,8 @@ import { join, resolve } from 'node:path';
 import { loadSeed } from '../vendor/katajam-spec/seed/load-via-api.ts';
 import { killTree } from './proc.ts';
 
-export const L13_COMMIT = '00e684a';
+/** L13 release tag v1.0.0 (until v1.0.1 of this repo: the untagged commit 00e684a). */
+export const L13_COMMIT = '62d6838';
 export const L13_DIR = resolve(
   process.env.L13_DIR ?? join(import.meta.dirname, '..', '..', 'l13-kata-hexagonal-ddd'),
 );
