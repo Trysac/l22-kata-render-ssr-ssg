@@ -133,7 +133,7 @@ writeFileSync(
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; connect-src https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
 <title>KataJam gallery in five rendering strategies</title>
 <meta name="description" content="The same gallery as CSR, SSG and islands (here) and SSR and ISR (local demo), with the measurements.">
 <link rel="stylesheet" href="ssg/_assets/${readdir(join(dist, 'ssg', '_assets')).find((f) => f.endsWith('.css')) ?? ''}">

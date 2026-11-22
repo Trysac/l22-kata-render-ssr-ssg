@@ -20,3 +20,4 @@
 {"schema":"devlog.v1","type":"ci","at":"2026-11-21T13:48:03-05:00","branch":"pin-l13-v1.0.0","sha":"ae943b3","target":"e2e","conclusion":"failure","minutes":3.72,"failed_step":"e2e","tests_total":120,"tests_failed":15}
 {"schema":"devlog.v1","type":"ci","at":"2026-11-21T13:56:14-05:00","branch":"pin-l13-v1.0.0","sha":"ae943b3","target":"e2e","conclusion":"success","minutes":5.77,"failed_step":null,"tests_total":120,"tests_failed":0}
 {"schema":"devlog.v1","type":"ci","at":"2026-11-21T14:01:45-05:00","branch":"pin-l13-v1.0.0","sha":"f156758","target":"ci","conclusion":"success","minutes":0.87,"failed_step":null,"tests_total":64,"tests_failed":0}
+{"schema":"devlog.v1","type":"ci","at":"2026-11-22T04:18:03-05:00","branch":"main","sha":"17c682a","target":"ci","conclusion":"failure","minutes":0.71,"failed_step":"manifest","tests_total":64,"tests_failed":0}

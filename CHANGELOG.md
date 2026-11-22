@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.3 — 2026-11-22
+
+- The CSP of the deployed pages allows Cloudflare Web Analytics, the cookieless beacon that Cloudflare Pages injects into
+  every page: `script-src` adds `https://static.cloudflareinsights.com` and `connect-src` adds `https://cloudflareinsights.com`
+  in `apps/csr/index.html`, `apps/ssg/astro.config.ts` (SSG and islands) and the landing page in `scripts/build-all.ts`
+  (which had neither directive, so both get only that host). Nothing else is loosened; SSR and ISR stay local and unchanged;
+  `scripts/check-dist.ts` pins both hosts.
+
 ## 1.0.2 — 2026-11-22
 
 - The three static variants are live on Cloudflare Pages: https://render.josemiguelgomez.dev (`/csr/`, `/ssg/`, `/islands/`,

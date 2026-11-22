@@ -25,11 +25,13 @@ export function galleryConfig(variant: 'ssg' | 'islands') {
         directives: [
           "default-src 'self'",
           "img-src 'self' data:",
-          "connect-src 'self'",
+          "connect-src 'self' https://cloudflareinsights.com",
           "base-uri 'self'",
           "form-action 'self'",
           "object-src 'none'",
         ],
+        // Cloudflare Web Analytics (cookieless): Pages injects its beacon script.
+        scriptDirective: { resources: ["'self'", 'https://static.cloudflareinsights.com'] },
       },
     },
     vite: {

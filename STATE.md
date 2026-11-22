@@ -1,6 +1,6 @@
 # KataJam rendering kata — state
 
-Last update: 2026-11-22 (v1.0.2: static variants live at https://render.josemiguelgomez.dev; private repository)
+Last update: 2026-11-22 (v1.0.3: static variants' CSP allows Cloudflare Web Analytics; v1.0.2: static variants live at https://render.josemiguelgomez.dev; private repository)
 Phase: E5 — benchmarks, README, release
 
 ## Waiting on Miguel

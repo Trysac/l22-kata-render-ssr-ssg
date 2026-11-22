@@ -78,6 +78,12 @@ for (const variant of ['csr', 'ssg', 'islands']) {
       problems.push(`${name}: no CSP meta`);
     if (/script-src[^;"]*'unsafe-inline'/.test(html))
       problems.push(`${name}: CSP allows inline scripts`);
+    // Cloudflare Web Analytics (cookieless): Pages injects its beacon, so the CSP allows its script and report hosts.
+    if (
+      !/script-src[^;"]*https:\/\/static\.cloudflareinsights\.com/.test(html) ||
+      !/connect-src[^;"]*https:\/\/cloudflareinsights\.com/.test(html)
+    )
+      problems.push(`${name}: CSP does not allow Cloudflare Web Analytics`);
     if (!/<title>[^<]+<\/title>/.test(html)) problems.push(`${name}: no title`);
     if (!/<meta name="description" content="[^"]+"/.test(html))
       problems.push(`${name}: no description`);
