@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — 2026-11-22
+
+- The three static variants are live on Cloudflare Pages: https://render.josemiguelgomez.dev (`/csr/`, `/ssg/`, `/islands/`,
+  built with `SITE_URL` set to that origin). SSR and ISR stay local demos. `portfolio.yaml`
+  `links.demo` points to it.
+
 ## 1.0.1 — 2026-11-21
 
 UI/UX audit ([report](docs/reviews/ux-audit-2026-11-21.md)) and L13 on its release tag.
